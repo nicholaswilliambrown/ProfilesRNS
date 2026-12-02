@@ -69,7 +69,8 @@
                 return true;
             }
             activityTemplate.find("a").attr("href", newActivity.Profile.URL);
-            activityTemplate.find(".act-image").find("img").attr("src", newActivity.Profile.Thumbnail);
+            activityTemplate.find(".act-image").find("img").attr("src", newActivity.Profile.Thumbnail)
+                .attr("alt", $("<span>").html(newActivity.Profile.Name).text()); // a11y Y15
             activityTemplate.find(".act-user").find("a").html(newActivity.Profile.Name);
             activityTemplate.find(".act-date").html(newActivity.Date);
             activityTemplate.find(".act-msg").html(newActivity.Message);
@@ -130,7 +131,7 @@
         </asp:Repeater>
     </asp:Panel>
 </div>
-<asp:HyperLink ID="linkSeeMore" runat="server" NavigateUrl="~/Activity/Modules/ActivityHistory/ActivityDetails.aspx"><img src="../Framework/Images/icon_squareArrow.gif" /> See more Activities</asp:HyperLink>
+<asp:HyperLink ID="linkSeeMore" runat="server" NavigateUrl="~/Activity/Modules/ActivityHistory/ActivityDetails.aspx"><img src="../Framework/Images/icon_squareArrow.gif" alt="" /> See more Activities</asp:HyperLink>
 <div id="divStatus" style="display: none">
     <div class="loader">
         <span>

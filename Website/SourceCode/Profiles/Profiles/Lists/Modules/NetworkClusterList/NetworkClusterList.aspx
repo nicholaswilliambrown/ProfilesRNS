@@ -1,7 +1,7 @@
 <%@ Page Title="" Language="C#" AutoEventWireup="true" CodeBehind="NetworkClusterList.aspx.cs"
     Inherits="Profiles.Lists.Modules.NetworkClusterList.NetworkClusterList" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
+<html lang="en-us">
 <head id="Head1" runat="server">
     <title></title>
     <style type="text/css">div {font-family:Arial;}</style>

@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" AutoEventWireup="true" CodeBehind="NetworkMapList.aspx.cs" Inherits="Profiles.Lists.Modules.NetworkMapList.NetworkMapList" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html>
+<html lang="en-us">
 <head id="head" runat="server">
     <title></title>
 

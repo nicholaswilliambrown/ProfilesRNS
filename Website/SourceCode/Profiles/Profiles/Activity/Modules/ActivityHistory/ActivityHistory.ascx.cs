@@ -75,6 +75,8 @@ namespace Profiles.Activity.Modules.ActivityHistory
                 Literal litId = (Literal)e.Item.FindControl("litId");
 
                 linkThumbnail.ImageUrl = activity.Profile.Thumbnail;
+                // with ImageUrl set, Text becomes the <img> alt: the photo is the link's only content (a11y Y15)
+                linkThumbnail.Text = activity.Profile.Name;
                 linkThumbnail.NavigateUrl = activity.Profile.URL;
                 linkProfileURL.NavigateUrl = activity.Profile.URL;
                 linkProfileURL.Text = activity.Profile.Name;

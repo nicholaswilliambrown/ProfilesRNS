@@ -45,6 +45,7 @@ function applySingleSnippets() {
             let snippetText = gBrandingConstants[snippetKey];
             if (snippetText) {
                 elt.html(snippetText);
+                elt.find('a').addClass('inTextUnderline'); // links in running text (a11y Y8)
             }
         }
     );
@@ -69,6 +70,7 @@ function applySystematicBlurbs() {
             let elt = $(`div[blurb="${attr}"]`);
             let blurbText = gBrandingConstants[attr];
             $(elt).html(blurbText);
+            $(elt).find('a').addClass('inTextUnderline'); // links in running text (a11y Y8)
         });
     });
 }

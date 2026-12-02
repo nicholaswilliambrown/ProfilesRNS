@@ -18,6 +18,13 @@
 .link-ish:hover {
     text-decoration: underline !important;
 }
+/* Links that sit inside a sentence need a cue besides colour, so they keep their underline
+   (a11y Y8, WCAG 1.4.1). Give such links class inTextUnderline; menus, buttons and
+   lists of links stay as they are. a.inTextUnderline outranks .link-ish above;
+   accordions.css skips these links in its own no-underline rule. */
+a.inTextUnderline {
+    text-decoration: underline !important;
+}
 .link-ish:focus {
     outline: 5px auto -webkit-focus-ring-color !important;
     outline-offset: -2px !important;

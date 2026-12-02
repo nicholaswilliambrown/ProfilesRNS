@@ -188,6 +188,10 @@ header._ci_shared_asset.tool-page.mayHelpResponsivenessSm {
     color: #008a00 !important;
 }
 
+button.link-ish.greenButton { /* the function-driven Explore buttons (a11y Y7): look like the links */
+    font: inherit;
+    line-height: inherit;
+}
 .link-ish.greenButton {
     color: white !important;
     background-color: #008a00 !important;

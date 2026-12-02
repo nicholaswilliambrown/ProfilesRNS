@@ -65,7 +65,7 @@ function emitDataRhs(json) {
 
     let target = fleshyTarget.get(peopleKey);
     let clickFn = () => minimalPeopleSearchByTerm(thisConceptName);
-    emitExploreButton(target, clickFn);
+    emitExploreButton(target, clickFn, 'People');
 
     emitRhsSection({
         data: similarConcepts,

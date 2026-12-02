@@ -685,7 +685,9 @@ function createNavItemSpan(id, text, clickFn, aClass) {
     }
     return button;
 }
-function emitExploreButton(target, hrefOrFn) {
+// topic names the box the button belongs to ("Co-Authors"): every button reads "Explore",
+// so screen readers get "Explore Co-Authors" instead (a11y Y7)
+function emitExploreButton(target, hrefOrFn, topic) {
     // large/small variants
     let largeDiv = $(`<div class="mt-2 explore-parent"></div>`);
     let smallDiv = $(`<div class="mt-2 explore-parent"></div>`);
@@ -701,12 +703,16 @@ function emitExploreButton(target, hrefOrFn) {
     if (typeof hrefOrFn === 'string') {
         largeItem = $(`<a href="${hrefOrFn}" class="${largeClass}">Explore</a>`);
         smallItem = $(`<a href="${hrefOrFn}" class="${smallClass}">Explore</a>`);
-    } else { // it's a function
-        largeItem = $(`<span class="${largeClass}">Explore</span>`);
-        smallItem = $(`<span class="${smallClass}">Explore</span>`);
+    } else { // it's a function: a real button, so the keyboard can reach it
+        largeItem = $(`<button type="button" class="${largeClass}">Explore</button>`);
+        smallItem = $(`<button type="button" class="${smallClass}">Explore</button>`);
 
         largeItem.on('click', hrefOrFn);
         smallItem.on('click', hrefOrFn);
+    }
+    if (topic) {
+        largeItem.attr('aria-label', `Explore ${topic}`);
+        smallItem.attr('aria-label', `Explore ${topic}`);
     }
     largeDiv.append(largeItem);
     smallDiv.append(smallItem);

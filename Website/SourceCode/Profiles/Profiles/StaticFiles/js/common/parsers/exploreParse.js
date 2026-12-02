@@ -52,7 +52,7 @@ function exploreFullParser(moduleJson, postSkeleton) {
     }
     if (moduleTitle != 'PhysicalNeighbour.Top5') {
         if (elt.ExploreLink) {
-            emitExploreButton(exploreDiv, elt.ExploreLink);
+            emitExploreButton(exploreDiv, elt.ExploreLink, eltTitle);
         }
         else { // same department is missing the explore link,
                 // build the search from its info
@@ -61,7 +61,7 @@ function exploreFullParser(moduleJson, postSkeleton) {
                     elt.SearchQuery.Institution.toString(),
                     elt.SearchQuery.Department.toString(),
                     elt.SearchQuery.DepartmentName);
-            });
+            }, eltTitle);
         }
     }
 }

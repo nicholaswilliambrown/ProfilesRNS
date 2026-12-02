@@ -119,7 +119,7 @@ function loadMainDataContainer() {
           <div class="topOfPageItems">
             <div id="systemMessage" class="bold mt-2 mb-2 text-center"></div>
             <div id="inviteLoginDiv">
-              <a id="loginA" class="link-ish" href="#">Login</a> to
+              <a id="loginA" class="link-ish inTextUnderline" href="#">Login</a> to
               <span class="inviteLoginSpan">edit your profile</span>
               (add a photo, education, awards, etc.), search
               <span class="inviteLoginSpan">student opportunities</span>, and

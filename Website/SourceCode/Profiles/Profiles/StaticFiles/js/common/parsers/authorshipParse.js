@@ -99,7 +99,7 @@ async function authorshipInnerParser() {
         let authorsAndTitleSpan = $(`<span class="authorsAndTitle">${authorsAndTitle} ${ids}.</span>`);
         pubLi.append($('<hr/>')).append(authorsAndTitleSpan);
 
-        authorsAndTitleSpan.find("a").addClass("link-ish");
+        authorsAndTitleSpan.find("a").addClass("link-ish inTextUnderline"); // in a sentence: underlined (a11y Y8)
 
         let bottomLinksBadges = [];
         let bottomLinksFields = [];

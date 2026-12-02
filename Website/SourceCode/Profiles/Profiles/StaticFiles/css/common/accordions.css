@@ -22,7 +22,7 @@
         color: black !important;
     }
 
-        .accordion-body.nested a {
+        .accordion-body.nested a:not(.inTextUnderline) { /* in-text links keep their underline (a11y Y8) */
             text-decoration: none !important;
            color: #36c !important;
         }

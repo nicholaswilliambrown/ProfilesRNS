@@ -281,7 +281,7 @@ async function emitPublications(data, conceptName, innerKey) {
 function emitTopBlurb(title, target) {
     let blurb1 = `"${escapeHTML(title)}" is a descriptor in the National Library of Medicine's 
         controlled vocabulary thesaurus, `;
-    let meshA = createAnchorElement(gConcepts.meshSiteText, gConcepts.meshSiteUrl);
+    let meshA = createAnchorElement(gConcepts.meshSiteText, gConcepts.meshSiteUrl, "inTextUnderline"); // underlined: it sits in a sentence (a11y Y8)
     let blurb2 = `. 
         Descriptors are arranged in a hierarchical structure, 
         which enables searching at various levels of specificity.`

@@ -210,7 +210,7 @@ async function setupGroupExploreRhs(module) {
         divSpanifyTo(". . .", exploreDiv, 'bold');
     }
 
-    emitExploreButton(exploreDiv, module.ModuleData.ExploreURL);
+    emitExploreButton(exploreDiv, module.ModuleData.ExploreURL, moduleTitle);
 
     let mainRightDivId = $('#modules-right-div');
     await mainRightDivId.append(dataDiv);

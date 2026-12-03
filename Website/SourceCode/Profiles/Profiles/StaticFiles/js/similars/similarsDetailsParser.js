@@ -85,11 +85,11 @@ function similarsDetailsNarrow(data, narrowDiv) {
         twoColumnInfo(cell, spanify("Name", 'boldGreen'), nameEntry,
             `name-${cellId}`, wideVsNarrow);
         twoColumnInfo(cell, spanify("Also Co-Authors", 'boldGreen'), spanify(alsoCo),
-            `name-${cellId}`, wideVsNarrow);
+            `alsoCo-${cellId}`, wideVsNarrow);
         twoColumnInfo(cell, spanify("Similarity Score", 'boldGreen'), spanify(weight),
-            `name-${cellId}`, wideVsNarrow);
+            `score-${cellId}`, wideVsNarrow);
         twoColumnInfo(cell, spanify("Why Link", 'boldGreen'), whyAnchor,
-            `name-${cellId}`, wideVsNarrow);
+            `why-${cellId}`, wideVsNarrow);
 
         cell.append($('<hr class="tightHr"/>'));
         hoverLight(cell);

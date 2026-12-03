@@ -112,7 +112,7 @@ function restoreCheck(targetId, checked) {
         $(`#${targetId}`).click();
     }
 }
-function emitMoreUpdatesLink(target) {
+function emitMoreUpdatesLink(target, idSuffix = '') {
     // link text is escaped by createAnchorElement, so the (decorative) icon is added as an element
     let anchor = createAnchorElement(" See more updates", gSearch.moreUpdatesUrl);
     anchor.prepend($('<img alt=""/>')
@@ -120,7 +120,7 @@ function emitMoreUpdatesLink(target) {
 
     let colspecs = [newColumnSpec(`${gCommon.cols12} ps-0 d-flex justify-content-start`,
         anchor)];
-    let row = makeRowWithColumns(target, "moreUpdates", colspecs, "ms-0")
+    let row = makeRowWithColumns(target, `moreUpdates${idSuffix}`, colspecs, "ms-0")
 
     target.append(row);
 }

@@ -794,7 +794,7 @@ function setupAnchorDivs(target) {
     anchorLinksDiv.append(anchorRhsLinksDiv).append(anchorLhsLinksDiv);
 }
 function addAnchorLinkToArray(array, refId, text) {
-    let anchorHtml = `<a class="link-ish me-1" href="#${refId}">${text}</a>`;
+    let anchorHtml = `<a class="link-ish me-1" href="#${escapeHTML(refId)}">${escapeHTML(text)}</a>`;
     array.push(anchorHtml);
 }
 function populateAnchors(target, anchorsArray) {
@@ -805,7 +805,9 @@ function populateLhsAnchors() {
     let array = [];
     $('._lhs').each((i,elt) => {
         let id = $(elt).attr('id');
-        let title = $(elt).attr('title');
+        // the section's name is kept in data-anchor-title: a title attribute would show as a
+        // tooltip wherever the mouse rests in the section (a11y B2)
+        let title = $(elt).attr('data-anchor-title');
         addAnchorLinkToArray(array, id, title);
     })
     let target = $('#anchorLhsLinksDiv');
@@ -815,7 +817,7 @@ function populateRhsAnchors(makeHeader) {
     let array = [];
     $('._rhs').each((i,elt) => {
         let id = $(elt).attr('id');
-        let title = $(elt).attr('title');
+        let title = $(elt).attr('data-anchor-title');
         addAnchorLinkToArray(array, id, title);
     })
     let target = $('#anchorRhsLinksDiv');

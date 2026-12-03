@@ -26,7 +26,7 @@ function exploreFullParser(moduleJson, postSkeleton) {
     let eltCount = elt.Count ? `(${elt.Count})` : "";
     let eltTitle = elt.Title ? `${elt.Title}` : "";
     let titleId = asIdentifier(eltTitle);
-    let title = $(`<h3 id="rhs_${titleId}" class="_rhs explore_title">${escapeHTML(eltTitle)} ${escapeHTML(eltCount)}</h3>`);
+    let title = $(`<h3 id="rhs_${titleId}" class="_rhs explore_title" data-anchor-title="${escapeHTML(eltTitle)}">${escapeHTML(eltTitle)} ${escapeHTML(eltCount)}</h3>`);
 
     exploreDiv.append(title);
 

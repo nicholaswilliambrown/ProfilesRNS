@@ -263,8 +263,12 @@ async function emitPublications(data, conceptName, innerKey) {
 
     let timelineTargetDiv = boxDiv2.find('.pubTimelineContent');
     timelineTargetDiv.append(timelineBlurb);
-    await emitTimeline(data, timelineTargetDiv, true);
-    await emitTimeline(data, timelineTargetDiv);
+    let aboutConcept = ` about "${conceptName}"`;
+    await emitTimeline(data, timelineTargetDiv, true, aboutConcept);
+    await emitTimeline(data, timelineTargetDiv, false, aboutConcept);
+    // the numbers behind the chart, for people who can't see it (a11y Y13); once, for both chart sizes
+    timelineTargetDiv.append(timelineDataTable(orNaPropertyList(data[0], 'Timeline'),
+        `Publications${aboutConcept} by year`));
     timelineTargetDiv.hide();
 
     emitMostRecent(data, boxDiv2.find('.pubRecentContent'), conceptName);
@@ -456,7 +460,7 @@ function emitMostRecent(data, target, conceptName) {
     target.hide();
 }
 
-async function emitTimeline(data, target, wideVsNarrow) {
+async function emitTimeline(data, target, wideVsNarrow, aboutWhat) {
     let yearArray = orNaPropertyList(data[0], 'Timeline');
 
     let classes = wideVsNarrow ? gCommon.hideXsSmallShowOthers :
@@ -466,7 +470,8 @@ async function emitTimeline(data, target, wideVsNarrow) {
 
     let chartHeight = wideVsNarrow ? 400 : 200;
     let chartWidth = wideVsNarrow ? 800 : 400;
-    await populateTimelineGraph(responsiveTarget, yearArray, chartHeight, chartWidth);
+    await populateTimelineGraph(responsiveTarget, yearArray, chartHeight, chartWidth,
+        timelineSummary(yearArray, aboutWhat));
     target.hide();
 }
 

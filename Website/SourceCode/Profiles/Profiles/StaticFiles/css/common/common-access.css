@@ -89,3 +89,14 @@ button.imageButton:focus-visible {
     outline: 3px solid #1a4fb8;
     outline-offset: 2px;
 }
+
+/* chart data tables (a11y Y13): wide enough that the caption sits on one line, never wider than the column */
+table.timelineDataTable {
+    min-width: min(100%, 24rem);
+}
+
+/* plain text that focusTabs() (common.js) focused because it was clicked: focus is there only
+   so Tab continues from that spot, so no focus ring round the paragraph */
+[data-click-focus]:focus {
+    outline: none;
+}

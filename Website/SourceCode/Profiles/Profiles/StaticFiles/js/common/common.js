@@ -880,10 +880,11 @@ function initialCap(string) {
     return result;
 }
 
-// Useful for accessibility (testing). tab-focus moves to clicked element.
-// Testing only: it moves focus on every click, which would change what screen-reader
-// users hear, so it never runs for ordinary visitors. To switch it on in one browser,
-// run   localStorage.focusTabs = 1   in the console (and   delete localStorage.focusTabs   to stop).
+// Tab continues from where you last clicked: a mouse click moves keyboard focus to the clicked
+// control (Safari doesn't focus buttons and links on click), or to the clicked spot of plain content
+// (Chrome and Firefox start Tab from there anyway; this makes Safari and screen readers agree).
+// Runs for every visitor. To compare without it in one browser, run   localStorage.focusTabs = 'off'
+// in the console (and   delete localStorage.focusTabs   to undo).
 function focusTabs() {
     if (window.gFocusTabsOn) { return; } // only one click listener per page
     window.gFocusTabsOn = true;
@@ -891,9 +892,15 @@ function focusTabs() {
     // [tabindex] is left out: containers such as #mainDiv have one (skip-link target), and
     // matching them would focus the whole container instead of the clicked spot
     const controls = 'a[href], button, input, select, textarea, summary, label, [contenteditable]';
+    // capture phase: runs before the page's own click handlers, so one that moves focus on
+    // purpose (opening a player, a toggle showing its partner button) still has the last word
     document.addEventListener('click', function (event) {
+        // only real pointer clicks: Enter/Space on a control (and jQuery .trigger) give detail 0,
+        // and focus is already where the keyboard user put it
+        if (event.detail === 0) { return; }
         let element = event.target;
         if (!(element instanceof Element)) { return; }
+        if (element.closest('[disabled], [inert]')) { return; }
 
         // a real control, or text inside one: focus the control itself (Safari doesn't on click)
         let control = element.closest(controls) || (element.hasAttribute('tabindex') ? element : null);
@@ -903,10 +910,21 @@ function focusTabs() {
             }
             return;
         }
+        // inside a named picture (eg a chart's role=img div): focus the picture, so its name is read
+        // rather than an unnamed bar of its svg (which a screen reader announces only as "main landmark")
+        element = element.closest('[role="img"][aria-label], [role="img"][aria-labelledby]') || element;
         // plain content: make it focusable just until focus moves on
+        // (data-click-focus: no focus ring on text you just clicked, see common-access.css)
+        if (element === document.activeElement) { return; }
         element.setAttribute('tabindex', '-1');
-        element.addEventListener('blur', () => element.removeAttribute('tabindex'), { once: true });
+        element.setAttribute('data-click-focus', '');
+        element.addEventListener('blur', () => {
+            element.removeAttribute('tabindex');
+            element.removeAttribute('data-click-focus');
+        }, { once: true });
         element.focus({ preventScroll: true });
-    });
+    }, true);
 }
-try { if (localStorage.getItem('focusTabs')) { focusTabs(); } } catch (e) { /* storage blocked */ }
+try {
+    if (localStorage.getItem('focusTabs') !== 'off') { focusTabs(); }
+} catch (e) { focusTabs(); /* storage blocked */ }

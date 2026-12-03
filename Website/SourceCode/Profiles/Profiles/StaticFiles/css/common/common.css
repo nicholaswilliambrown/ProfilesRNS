@@ -123,13 +123,16 @@ footer div.inner._ci_clearfix {
     width: 238px;
 }
 
+/* banner heights are minimums so they can grow with wrapped or enlarged text (a11y Y12) */
 header._ci_shared_asset.tool-page.mayHelpResponsivenessLg {
-    height: 150px !important;
+    height: auto !important;
+    min-height: 150px;
     min-width: 0 !important
 }
 
 header._ci_shared_asset.tool-page.mayHelpResponsivenessSm {
-    height: 225px;
+    height: auto;
+    min-height: 225px;
     min-width: 0 !important
 }
 

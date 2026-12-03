@@ -57,8 +57,11 @@
         display: flex !important;
     }
 
+    /* min-height, not height: the banner must grow when its text wraps at phone width or
+       400% zoom, or the tagline spills out as white-on-white (a11y Y12, WCAG 1.4.10) */
     header._ci_shared_asset.tool-page.mayHelpResponsivenessSm {
-        height: 170px !important;
+        height: auto !important;
+        min-height: 170px !important;
     }
     #viewMyProfileA {
         text-align: left !important;
@@ -103,7 +106,8 @@
     }
 
     header._ci_shared_asset.tool-page.mayHelpResponsivenessSm {
-        height: 167px !important;
+        height: auto !important;
+        min-height: 167px !important;
         min-width: 0 !important
     }
    

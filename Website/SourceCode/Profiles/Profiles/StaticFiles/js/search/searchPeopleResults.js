@@ -84,21 +84,23 @@ function emitPeopleResults(results) {
 
     let keyword = results.SearchQuery.Keyword;
     let colspecs = makePpleSearchResultsColspecs(optionalShows, keyword);
-    emitPeopleResultsHeader(results, optionalShows, colspecs, target, keyword);
-    emitPeopleDataRows(results, optionalShows, colspecs, target, keyword);
+    let table = makeAriaTable(target, 'People search results', 'peopleResultsTable'); // a11y Y9
+    emitPeopleResultsHeader(results, optionalShows, colspecs, table, keyword);
+    emitPeopleDataRows(results, optionalShows, colspecs, table, keyword);
 }
 // Redraw the table with only the given optional columns, from the data already loaded
 // (no new search), leaving the paging row and other content below it in place.
 // Used when a column is unticked under Show, before Apply Filters.
 function redisplayPeopleColumns(results, optionalShows) {
     let target = $('#resultsDiv');
-    target.children('[id^="peopleResults"]').remove(); // header row and data rows
+    target.children('[id^="peopleResults"]').remove(); // the table: header row and data rows
 
     let keyword = results.SearchQuery.Keyword;
     let colspecs = makePpleSearchResultsColspecs(optionalShows, keyword);
     let fresh = $('<div></div>');
-    emitPeopleResultsHeader(results, optionalShows, colspecs, fresh, keyword);
-    emitPeopleDataRows(results, optionalShows, colspecs, fresh, keyword);
+    let table = makeAriaTable(fresh, 'People search results', 'peopleResultsTable');
+    emitPeopleResultsHeader(results, optionalShows, colspecs, table, keyword);
+    emitPeopleDataRows(results, optionalShows, colspecs, table, keyword);
     target.prepend(fresh.children());
 }
 function assembleSearchOtherLink(results) {
@@ -123,6 +125,7 @@ function assembleSearchOtherLink(results) {
 function emitPeopleResultsHeader(results, optionalShows, colspecs, target, keyword) {
     let rowId = `peopleResultsHeader`;
     let row = makeRowWithColumns(target, rowId, colspecs, "borderOneSolid mt-2 tableHeaderPagingRow");
+    markAsTableRow(row, 'columnheader');
 
     let sortIconInfo = results.SearchQuery[gSearch.sortPeopleIconInfoKey]; // { headerId, direction}
 
@@ -181,6 +184,7 @@ function emitPeopleDataRows(results, optionalShows, colspecs, target, keyword) {
 
 
             let row = makeRowWithColumns(target, rowId, colspecs, "borderOneSolid bordE " + backgroundColor);
+            markAsTableRow(row);
 
             // always 1st is Name and last is Why, middle columns can vary
             let column = row.find(`#${rowId}Col0`);

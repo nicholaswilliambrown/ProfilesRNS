@@ -142,9 +142,6 @@ function emitHeadshot(target, jsonElt) {
             src="${escapeHTML(jsonElt.ImageURL)}"></div>`);
         headshotDiv.append(headshot);
     }
-    else {
-        headshotDiv = $(``);
-    }
     if (jsonElt.SupportHTML) {
         let template = `
             <div class="popover" role="tooltip">
@@ -170,7 +167,10 @@ function emitHeadshot(target, jsonElt) {
             html: true // SupportHTML is markup; Bootstrap's sanitizer still strips scripts etc.
         });
     }
-    target.append(headshotDiv);
+    // no photo and no help link: leave out the empty div
+    if (headshotDiv.children().length) {
+        target.append(headshotDiv);
+    }
 }
 function giOuterTwoColumns(target, idLabel) {
     let colSpecs = [

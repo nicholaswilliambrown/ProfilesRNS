@@ -38,6 +38,16 @@
     font-weight: normal;
     color: #333;
 }
+/* Centre the citation badges on one line. Dimensions' own css uses middle; Altmetric's
+   inline-block <a> around a block <img> would otherwise sit its bottom on the baseline (too high) */
+.pmc_citation, .altmetric-embed > a, .RCR-citations {
+    vertical-align: middle;
+}
+/* with frames centred, Altmetric's text still sits ~1-2px below the others' (seen at 125% on Windows) */
+.altmetric-embed > a {
+    position: relative;
+    top: -1px;
+}
 .pmc_citation_label {
     text-decoration: none;
     color: #666;

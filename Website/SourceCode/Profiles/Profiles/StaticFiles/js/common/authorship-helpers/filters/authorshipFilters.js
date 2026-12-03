@@ -49,11 +49,12 @@ function computeAltmetricScores() {
     return didRecompute;
 }
 
+// "checked" drives the colours (css), aria-pressed tells screen readers the filter is on
 function showTransOrFieldChecked(elementClass) {
-    $(`.${elementClass}`).attr("checked", "checked");
+    $(`.${elementClass}`).attr("checked", "checked").filter("button").attr("aria-pressed", "true");
 }
 function showTransOrFieldUnchecked(elementClass) {
-    $(`.${elementClass}`).removeAttr("checked");
+    $(`.${elementClass}`).removeAttr("checked").filter("button").attr("aria-pressed", "false");
 }
 function transOrFieldClick(elementClass, fieldFilters) {
     if (fieldFilters.includes(elementClass)) {
@@ -106,10 +107,14 @@ function addFields(linkItems, pub) {
                 fieldStyleClass = gPerson.etlFieldStyleClasses[fieldKey];
             }
 
+            // the visible text is a 3-letter code (and two fields can share one, eg "Bio"),
+            //   so the name comes from the same full name the tooltip shows
             let fieldButton = $(`<button data-bs-toggle="tooltip" 
                             data-bs-placement="top" 
                             data-bs-custom-class="${fieldStyleClass}" 
                             title="${escapeHTML(fieldFullName)}" 
+                            aria-label="Filter by ${escapeHTML(fieldFullName)}" 
+                            aria-pressed="false" 
                             class="me-2 fieldOrTrans ${fieldFilterClass} ${fieldStyleClass}">${escapeHTML(fieldAbbr)}</button>`);
             fieldButton.on('click', function() {
                 transOrFieldClick(fieldFilterClass, gPerson.fieldFilters);
@@ -137,16 +142,20 @@ function addTranslations(linkItems, pub) {
         // remove abbreviation formatting
         let transClass = trans.className;
         let transAbbrev = trans.abbr;
+        // abbr can be markup (<i><b>PH</b></i>); ttip, when present, is the full name
+        let transAriaLabel = `Filter by ${escapeHTML(trans.ttip || $('<span>').html(transAbbrev).text())}`;
         if (trans.ttip) {
             let ttClass = `${transClass}Tt`;
             transButton = $(`<button data-bs-toggle="tooltip" 
                             data-bs-placement="top" 
                             data-bs-custom-class="${ttClass}" 
                             title="${trans.ttip}" 
+                            aria-label="${transAriaLabel}" aria-pressed="false" 
                             class="fieldOrTrans ${transClass}">${transAbbrev}</button>`); // include the <i> etc
         }
         else {
-            transButton = $(`<button class="fieldOrTrans me-2 hover_bold ${transClass}">${transAbbrev}</button>`);
+            transButton = $(`<button aria-label="${transAriaLabel}" aria-pressed="false" 
+                            class="fieldOrTrans me-2 hover_bold ${transClass}">${transAbbrev}</button>`);
         }
         transButton.on('click', function() {
             transOrFieldClick(transClass, gPerson.translationFilters);

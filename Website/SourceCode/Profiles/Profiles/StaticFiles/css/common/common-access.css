@@ -40,6 +40,16 @@ button.whyButton {
     padding: 0;
     font: inherit;
 }
+/* "Most viewed" search terms and profile Keywords run a search, so they're <button>s (a11y Y11);
+   look like the old links. font-family/size rather than the font shorthand, which would undo .unbold */
+button.termSearchButton {
+    background: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: start;
+}
 /* everything-else results: "Filter by Type" options are <button>s; look like the old links */
 button.filterButton {
     background: none;

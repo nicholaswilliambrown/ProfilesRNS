@@ -886,13 +886,15 @@ function initialCap(string) {
     let result = string.replace(/^./, function(str){ return str.toUpperCase(); });
     return result;
 }
-// useful for accessibility (testing). tab-focus moves to clicked element
+// Useful for accessibility (testing). tab-focus moves to clicked element
+// Claude indicates problems for 'real visitors', so do not invoke automatically on any pages
 function focusTabs() {
     function focusElement(element) {
         if (element && typeof element.focus === 'function') {
             // 1. Ensure the element is focusable by checking/setting tabindex
             if (!element.hasAttribute('tabindex')) {
                 element.setAttribute('tabindex', '-1');
+                element.addEventListener('blur', () => element.removeAttribute('tabindex'), { once: true });
             }
 
             // 2. Shift the browser's keyboard focus to the element

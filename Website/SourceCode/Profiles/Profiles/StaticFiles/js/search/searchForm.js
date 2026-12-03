@@ -147,12 +147,14 @@ function emitMosts(whichMost) {
             for (let i = 0; i < data.length; i++) {
                 let item = data[i];
                 let searchTerm = item.Phrase;
-                let nameSpan = $(`<span class="link-ish unbold">${escapeHTML(searchTerm)}</span>`);
-                nameSpan.on('click', function () {
+                // a real button (a11y Y11): the search is a POST, so there's no URL for a link
+                let termButton = $('<button type="button" class="link-ish unbold termSearchButton"></button>')
+                    .text(searchTerm);
+                termButton.on('click', function () {
                     minimalPeopleSearchByTerm(searchTerm);
                 })
                 let div = $('<div class="mt-1"></div>');
-                div.append(nameSpan);
+                div.append(termButton);
                 target.append(div);
             }
         }

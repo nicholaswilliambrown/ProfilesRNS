@@ -119,14 +119,15 @@ function addPmcAndRcrCitations(linkItems, pub) {
     let url = gPerson.pmcUrlCitedByTemplate + pmid;
 
     if (pmcCitations) {
-        let graphic = $(`<a target="_blank" href="${escapeHTML(url)}" class="showFocusAndHover pmc_citation ms-0 me-2 pe-2">${escapeHTML(pmcCitations)}</a>`);
+        let graphic = $(`<a target="_blank" href="${escapeHTML(url)}" class="showFocusAndHover pmc_citation ms-0 me-2 pe-2"
+                aria-label="Cited by ${escapeHTML(pmcCitations)} ${pmcCitations == 1 ? 'article' : 'articles'} in PubMed Central">${escapeHTML(pmcCitations)}</a>`);
         graphic.css("background-image",
             `url("${gBrandingConstants.jsPersonImageFiles}PMC-citations.jpg")`);
 
         linkItems.push(graphic);
     }
     if (rcrValue > 0) {
-        let rcrSpan = $(`<span class="me-2 ms-1 p-0 RCR-citations"><span class='RCR-count'>${escapeHTML(rcrValue)}</span></span>`);
+        let rcrSpan = $(`<span class="me-2 ms-1 p-0 RCR-citations"><span class="visually-hidden">Relative Citation Ratio: </span><span class='RCR-count'>${escapeHTML(rcrValue)}</span></span>`);
         linkItems.push(rcrSpan);
     }
 }

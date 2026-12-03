@@ -162,6 +162,11 @@ button.toggleGraphLink {
 
 .showAllPubs {
     font-weight: bold !important;
+    /* a little gap after "Publications"; no block padding, so at fractional
+       zoom (eg 125%) the button text doesn't round a pixel below the line's baseline */
+    margin-left: 0.4em;
+    padding-block: 0 !important;
+    vertical-align: baseline;
 }
 
 div[id^="research-Lg-"] {

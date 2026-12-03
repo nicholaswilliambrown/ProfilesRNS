@@ -886,23 +886,33 @@ function initialCap(string) {
     let result = string.replace(/^./, function(str){ return str.toUpperCase(); });
     return result;
 }
-// Useful for accessibility (testing). tab-focus moves to clicked element
-// Claude indicates problems for 'real visitors', so do not invoke automatically on any pages
+// Useful for accessibility (testing). tab-focus moves to clicked element.
+// Testing only: it moves focus on every click, which would change what screen-reader
+// users hear, so it never runs for ordinary visitors. To switch it on in one browser,
+// run   localStorage.focusTabs = 1   in the console (and   delete localStorage.focusTabs   to stop).
 function focusTabs() {
-    function focusElement(element) {
-        if (element && typeof element.focus === 'function') {
-            // 1. Ensure the element is focusable by checking/setting tabindex
-            if (!element.hasAttribute('tabindex')) {
-                element.setAttribute('tabindex', '-1');
-                element.addEventListener('blur', () => element.removeAttribute('tabindex'), { once: true });
-            }
+    if (window.gFocusTabsOn) { return; } // only one click listener per page
+    window.gFocusTabsOn = true;
 
-            // 2. Shift the browser's keyboard focus to the element
-            element.focus({ preventScroll: true });
+    // [tabindex] is left out: containers such as #mainDiv have one (skip-link target), and
+    // matching them would focus the whole container instead of the clicked spot
+    const controls = 'a[href], button, input, select, textarea, summary, label, [contenteditable]';
+    document.addEventListener('click', function (event) {
+        let element = event.target;
+        if (!(element instanceof Element)) { return; }
+
+        // a real control, or text inside one: focus the control itself (Safari doesn't on click)
+        let control = element.closest(controls) || (element.hasAttribute('tabindex') ? element : null);
+        if (control) {
+            if (control.tagName !== 'LABEL') { // a label passes focus to its own input
+                control.focus({ preventScroll: true });
+            }
+            return;
         }
-    }
-    document.addEventListener('click', function(event) {
-        // e.target represents the exact current element that was interacted with
-        focusElement(event.target);
+        // plain content: make it focusable just until focus moves on
+        element.setAttribute('tabindex', '-1');
+        element.addEventListener('blur', () => element.removeAttribute('tabindex'), { once: true });
+        element.focus({ preventScroll: true });
     });
 }
+try { if (localStorage.getItem('focusTabs')) { focusTabs(); } } catch (e) { /* storage blocked */ }

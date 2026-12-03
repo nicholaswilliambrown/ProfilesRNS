@@ -166,7 +166,8 @@ function emitHeadshot(target, jsonElt) {
         headshotDiv.append(spanForPopup);
         spanForPopup.popover({
             template: template,
-            content: jsonElt.SupportHTML
+            content: jsonElt.SupportHTML,
+            html: true // SupportHTML is markup; Bootstrap's sanitizer still strips scripts etc.
         });
     }
     target.append(headshotDiv);

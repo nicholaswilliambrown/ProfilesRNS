@@ -159,7 +159,7 @@ function skeletonLhsParser(moduleJson, subtitle) {
 
     let innerAccordionInfo = makeAccordionDiv(moduleTitle, accordionBannerTitle, AccordionNestingOption.Nested);
     innerAccordionInfo.outerDiv.addClass("_lhs");
-    innerAccordionInfo.outerDiv.attr("title", accordionBannerTitle);
+    innerAccordionInfo.outerDiv.attr("data-anchor-title", accordionBannerTitle); // jump-link text (a title would be a tooltip over the whole section)
     innerAccordionInfo.outerDiv.append($('<div class="loadInProgress">Loading</div>'));
 
     innerCacheAndTentavize(moduleTitle, innerAccordionInfo.payload);

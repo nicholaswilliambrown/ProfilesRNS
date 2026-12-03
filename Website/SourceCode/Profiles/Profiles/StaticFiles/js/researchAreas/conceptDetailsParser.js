@@ -103,15 +103,15 @@ function conceptdDetailsNarrow(data, narrowDiv) {
         twoColumnInfo(cell, spanify("Name", 'boldGreen'), nameEntry,
             `name-${cellId}`, wideVsNarrow);
         twoColumnInfo(cell, spanify("Number of Publications", 'boldGreen'), spanify(conn.NumPubsThis),
-            `name-${cellId}`, wideVsNarrow);
+            `pubs-${cellId}`, wideVsNarrow);
         twoColumnInfo(cell, spanify("Most Recent Publication", 'boldGreen'), spanify(conn.LastPubYear),
-            `name-${cellId}`, wideVsNarrow);
+            `lastPub-${cellId}`, wideVsNarrow);
         twoColumnInfo(cell, spanify("Publications by All Authors", 'boldGreen'), spanify(conn.NumPubsAll),
-            `name-${cellId}`, wideVsNarrow);
+            `allPubs-${cellId}`, wideVsNarrow);
         twoColumnInfo(cell, spanify("Concept Score", 'boldGreen'), weight,
-            `name-${cellId}`, wideVsNarrow);
+            `score-${cellId}`, wideVsNarrow);
         twoColumnInfo(cell, spanify("Why Link", 'boldGreen'), whyAnchor,
-            `name-${cellId}`, wideVsNarrow);
+            `why-${cellId}`, wideVsNarrow);
 
         cell.append($('<hr class="tightHr"/>'));
         hoverLight(cell);

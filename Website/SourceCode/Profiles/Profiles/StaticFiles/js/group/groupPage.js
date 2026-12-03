@@ -38,7 +38,7 @@ async function parseGroupModulesAndData(moduleWithDataJson) {
         let parentInfo = makeOuterModuleDiv(parentContainerName);
         target = parentInfo.payload;
         target.addClass("_lhs");
-        target.attr("title", parentContainerName);
+        target.attr("data-anchor-title", parentContainerName); // jump-link text, not a tooltip
 
         gGroup.cachedParentDiv[parentContainerName] = target;
         moduleMainDiv.append(parentInfo.outerDiv);
@@ -48,7 +48,7 @@ async function parseGroupModulesAndData(moduleWithDataJson) {
     if (subtitle) {
         let innerAccordionInfo = makeAccordionDiv(moduleTitle, subtitle, AccordionNestingOption.Nested);
         innerAccordionInfo.outerDiv.addClass("_lhs");
-        innerAccordionInfo.outerDiv.attr("title", subtitle);
+        innerAccordionInfo.outerDiv.attr("data-anchor-title", subtitle);
 
         /* outer */ target.append(innerAccordionInfo.outerDiv);
         /* and reassigned */ target = innerAccordionInfo.payload;
@@ -183,7 +183,7 @@ async function setupGroupExploreRhs(module) {
 
     let dataDiv = makeModuleTitleDiv('Members');
     dataDiv.addClass("_rhs");
-    dataDiv.attr("title", moduleTitle);
+    dataDiv.attr("data-anchor-title", moduleTitle);
 
     let exploreDiv = $(`<div class="exploreDiv"></div>`);
     dataDiv.append(exploreDiv);

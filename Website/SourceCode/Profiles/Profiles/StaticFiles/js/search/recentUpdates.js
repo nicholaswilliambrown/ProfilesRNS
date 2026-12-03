@@ -28,6 +28,8 @@ function emitSidebarHelper(wideVsNarrow) {
 
     let colSpecs = wideVsNarrow ? colSpecsWide : colSpecsNarrow;
     let target = wideVsNarrow ? wideTarget : narrowTarget;
+    // this is drawn twice (desktop and phone copies): each copy's ids get their own suffix (a11y B1)
+    let idSuffix = wideVsNarrow ? 'Lg' : 'Sm';
 
     emitProfileStats({
         target:     target,
@@ -35,7 +37,7 @@ function emitSidebarHelper(wideVsNarrow) {
         colSpecs:   colSpecs,
         lHeader:    'Profiles',
         rHeader:    'Stats',
-        idPrefix:   'pStats',
+        idPrefix:   `pStats${idSuffix}`,
         klass:      'statsClass',
         });
 
@@ -47,7 +49,7 @@ function emitSidebarHelper(wideVsNarrow) {
         colSpecs:   colSpecs,
         lHeader: 'Recent',
         rHeader: 'Updates',
-        idPrefix: 'rUpdates'
+        idPrefix: `rUpdates${idSuffix}`
     });
 
     let dataUrl = activityUrlFromSchema(
@@ -57,10 +59,10 @@ function emitSidebarHelper(wideVsNarrow) {
 
     $.get(dataUrl, function(activities) {
         console.log("Activities: ", activities);
-        emitActivityLhsRows(activities, target);
+        emitActivityLhsRows(activities, target, idSuffix);
 
         // proceed w 'continuation'
-        emitMoreUpdatesLink(target);
+        emitMoreUpdatesLink(target, idSuffix);
     });
 }
 function activityThumbnailAndDate(activity) {
@@ -81,14 +83,14 @@ function activityThumbnailAndDate(activity) {
     return {thumbnail, nameDateDiv};
 }
 
-function emitActivityLhsRows(activities, target) {
+function emitActivityLhsRows(activities, target, idSuffix) {
     for (let i=0; i<activities.length; i++) {
         let activity = activities[i];
 
-        emitLhsActivity(activity, i, target);
+        emitLhsActivity(activity, i, target, idSuffix);
     }
 }
-function emitLhsActivity(activity, i, target) {
+function emitLhsActivity(activity, i, target, idSuffix) {
 
     let blurb = emitActivityBlurb(activity);
     if (blurb) {
@@ -104,7 +106,8 @@ function emitLhsActivity(activity, i, target) {
             items:    [{lhs: thumbnail, rhs: nameDateDiv}],
             lHeader: '',
             rHeader: '',
-            idPrefix: `rUpdates${i}`,
+            // "Item" keeps activity 1's rows (…1 + 0) apart from activity 10's (…10)
+            idPrefix: `rUpdates${idSuffix}Item${i}_`,
             colSpecs: colSpecs,
             addHr:    true
         });

@@ -316,6 +316,22 @@ function columnContent(value) {
     return $('<span></span>').text(value === null || value === undefined ? '' : String(value));
 }
 
+// Result lists are Bootstrap grid rows that look like a table. These give them table roles,
+// so screen readers can move by row and column and hear each cell's column header,
+// without changing the layout (a11y Y9).
+function makeAriaTable(target, label, id) {
+    let table = $('<div role="table"></div>').attr('aria-label', label);
+    if (id) {
+        table.attr('id', id);
+    }
+    target.append(table);
+    return table;
+}
+function markAsTableRow(row, cellRole) { // cellRole: 'columnheader' for the header row
+    row.attr('role', 'row');
+    row.children().attr('role', cellRole || 'cell');
+    return row;
+}
 function newColumnSpec(classes, value) {
     if (value === undefined) value = $('<span></span>');
 
@@ -869,4 +885,22 @@ function initialCap(string) {
     // https://stackoverflow.com/questions/18379254/regex-to-split-camel-case
     let result = string.replace(/^./, function(str){ return str.toUpperCase(); });
     return result;
+}
+// useful for accessibility (testing). tab-focus moves to clicked element
+function focusTabs() {
+    function focusElement(element) {
+        if (element && typeof element.focus === 'function') {
+            // 1. Ensure the element is focusable by checking/setting tabindex
+            if (!element.hasAttribute('tabindex')) {
+                element.setAttribute('tabindex', '-1');
+            }
+
+            // 2. Shift the browser's keyboard focus to the element
+            element.focus({ preventScroll: true });
+        }
+    }
+    document.addEventListener('click', function(event) {
+        // e.target represents the exact current element that was interacted with
+        focusElement(event.target);
+    });
 }

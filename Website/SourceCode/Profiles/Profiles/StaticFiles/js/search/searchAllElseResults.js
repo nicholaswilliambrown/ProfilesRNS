@@ -63,8 +63,9 @@ function emitResults(results) {
         newColumnSpec(`${gCommon.cols2or12} bordE t-center`),
         newColumnSpec(`${gCommon.cols2or12} pe-0 `)];
 
-    emitAllElseResultsHeader(colspecs, target);
-    emitAllElseDataRows(results, colspecs, target);
+    let table = makeAriaTable(target, 'Search results'); // a11y Y9
+    emitAllElseResultsHeader(colspecs, table);
+    emitAllElseDataRows(results, colspecs, table);
 }
 function emitAllElseRhs(results, pagination) {
     let target = gSearch.rhsDiv;
@@ -99,17 +100,21 @@ function showAllElseFilters(target, results) {
         let filter = orderedFilters[i];
 
         let klass;
-        let span = spanify(filter.label + ` (${filter.count})`);
+        let label = filter.label + ` (${filter.count})`;
+        let item;
 
         if (filter.label == fromResultsOrInit(
             results,
             ['SearchQuery', gSearch.currentFilterKey],
             gSearch.defaultFilterLabel)) {
             klass = "greyFilter bold fs12";
+            item = spanify(label).attr('aria-current', 'true'); // the filter now applied
         }
         else {
-            klass = "link-ish fs12";
-            span.on('click', function () {
+            klass = "fs12";
+            // a real button, so the keyboard can reach it (it was a span with a click handler)
+            item = $('<button type="button" class="link-ish filterButton"></button>').text(label);
+            item.on('click', function () {
                 let selections = results.SearchQuery;
                 initializePagingValues(selections, gPage.defaultPageSize, 1);
                 filterSearch(filter.type, filter.label, results);
@@ -117,7 +122,7 @@ function showAllElseFilters(target, results) {
         }
 
         let div = $(`<div class="${klass}"></div>`);
-        div.append(span);
+        div.append(item);
         target.append(div)
     }
 }
@@ -138,6 +143,7 @@ function emitAllElseResultsHeader(colspecs, target) {
     let rowId = `allElseResultsHeader`;
 
     let row = makeRowWithColumns(target, rowId, colspecs, "borderOneSolid mt-2 tableHeaderPagingRow");
+    markAsTableRow(row, 'columnheader');
 
     row.find(`#${rowId}Col0`).append(spanify('Match', ' bold'));
     row.find(`#${rowId}Col1`).append(spanify('Type', ' bold'));
@@ -158,6 +164,7 @@ function emitAllElseDataRows(results, colspecs, target) {
                 backgroundColor = "";
             }
             let row = makeRowWithColumns(target, rowId, colspecs, "borderOneSolid bordE " + backgroundColor);
+            markAsTableRow(row);
 
             let whyAnchor = createWhyLink(item, results);
             let labelAnchor = createAnchorElement(item.ClassLabel, item.URL, backgroundColor);

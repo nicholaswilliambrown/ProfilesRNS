@@ -122,45 +122,6 @@ async function GenGraph() {
     $('.modalupdate').hide();
 }
 
-function setupColorPicker (target, data, i) {
-    target.ColorPicker({
-        color: data.GraphColor,
-        onShow: function (colpkr) {
-            $(colpkr).fadeIn(500);
-            return false;
-        },
-        onHide: function (colpkr) {
-            $(colpkr).fadeOut(500);
-            return false;
-        },
-        onChange: function (hsb, hex, rgb) {
-            // 1. Update the outer wrapper background
-            $(`#colorPicker-${i}`).css('backgroundColor', '#' + hex);
-
-            // 2. Update the inner block background so it doesn't stay the original color
-            $(`#colorPicker-${i} div`).css('backgroundColor', '#' + hex);
-
-            gLists.visualizeLists.vizData.find(row => row.ListID == data.ListID).GraphColor = '#' + hex;
-        }
-    });
-    target.css('background-color', data.GraphColor);
-    target.css('font-weight', 'bold');
-
-    $('#colorSelector').ColorPicker({
-        color: '#0000ff',
-        onShow: function (colpkr) {
-            $(colpkr).fadeIn(500);
-            return false;
-        },
-        onHide: function (colpkr) {
-            $(colpkr).fadeOut(500);
-            return false;
-        },
-        onChange: function (hsb, hex, rgb) {
-            $('#colorSelector div').css('backgroundColor', '#' + hex);
-        }
-    });
-}
 async function loadClusterHtml(target) {
     let content = $(`
         <div
@@ -201,7 +162,8 @@ async function loadClusterHtml(target) {
     await target.append(content);
 }
 function setupHtml(target) {
-    let clusterCriteria = target.find('#clusterCriteria');
+    let clusterCriteria = target.find('#clusterCriteria')
+        .attr('role', 'table').attr('aria-label', 'Cluster criteria'); // a11y Y9
     let colSpecs = makeColSpecsViz([
         'Person List',
         'Grouping Level',
@@ -210,7 +172,7 @@ function setupHtml(target) {
         'External Connection'
     ]);
 
-    makeRowWithColumns(clusterCriteria, 'CriteriaHeader', colSpecs, 'listsTableHeader bord9 ');
+    markAsTableRow(makeRowWithColumns(clusterCriteria, 'CriteriaHeader', colSpecs, 'listsTableHeader bord9 '), 'columnheader');
 
     emitCriteriaRows(clusterCriteria);
 
@@ -221,28 +183,36 @@ function emitCriteriaRows(target) {
         let data = gLists.visualizeLists.vizData[i];
 
         let listId = data.ListID;
-        let groupSelect = $(`<select class=" d-flex align-items-center groupSelect" id="groupSelect-${i}"></select>`);
+        let groupSelect = $(`<select class=" d-flex align-items-center groupSelect" id="groupSelect-${i}"></select>`)
+            .attr('aria-label', `Grouping level for ${data.ListName}`);
         groupSelect.append($(`<option value="${escapeHTML(listId)}p" selected="true">Person</option>`));
         groupSelect.append($(`<option value="${escapeHTML(listId)}d">Department</option>`));
         groupSelect.append($(`<option value="${escapeHTML(listId)}i">Institution</option>`));
 
-        let colorPickerOuterDiv = $(`<div class="mt-1 mb-1 myColorSelector" id="colorPicker-${i}"></div>`);
-        colorPickerOuterDiv.append($(`<div></div>`));
-        setupColorPicker(colorPickerOuterDiv, data, i);
+        // a native colour input, reachable and named for keyboards and screen readers;
+        // it replaces the old jQuery ColorPicker swatch, which only worked with a mouse
+        let colorInput = $(`<input type="color" class="mt-1 mb-1 myColorSelector" id="colorPicker-${i}">`)
+            .val(data.GraphColor)
+            .attr('aria-label', `Colour for ${data.ListName}`);
+        colorInput.on('input change', function () {
+            data.GraphColor = this.value; // data is this list's entry in vizData
+        });
 
         let internalCheckbox = $(`<input type="checkbox" 
                     ${data.InternalConnection ? 'checked' : ''} id="internalCheckbox-${i}">`);
         let externalCheckbox = $(`<input type="checkbox"  
                     ${data.ExternalConnection ? 'checked' : ''} id="externalCheckbox-${i}">`);
+        internalCheckbox.attr('aria-label', `Internal connections for ${data.ListName}`);
+        externalCheckbox.attr('aria-label', `External connections for ${data.ListName}`);
 
         let rowColSpecs = makeColSpecsViz([
             spanify(data.ListName), // a plain string would be appended as HTML; list names are user-typed
             groupSelect,
-            colorPickerOuterDiv,
+            colorInput,
             internalCheckbox,
             externalCheckbox
         ]);
-        makeRowWithColumns(target, 'CriteriaRow'+i, rowColSpecs, 'odd bord9 ');
+        markAsTableRow(makeRowWithColumns(target, 'CriteriaRow'+i, rowColSpecs, 'odd bord9 '));
     }
 }
 function emitCriteriaListCode() {

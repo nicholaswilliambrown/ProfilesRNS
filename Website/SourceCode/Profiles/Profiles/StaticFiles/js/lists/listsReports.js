@@ -113,7 +113,8 @@ function reportsParse(jsonData, summaryType) {
 }
 function populateDataRows(dataRows, summaryType, wideVsNarrow) {
     let widthFlavor = wideVsNarrow ? 'Wide' : 'Narrow';
-    let target = $(`#pieChart${widthFlavor}`);
+    // the numbers behind the pie chart, as a table for screen readers (a11y Y9)
+    let target = makeAriaTable($(`#pieChart${widthFlavor}`), `People per ${summaryType}`);
     let rowId = `pieTable${widthFlavor}`;
 
     let headerColSpecs = wideVsNarrow ?
@@ -129,13 +130,16 @@ function populateDataRows(dataRows, summaryType, wideVsNarrow) {
                 newColumnSpec(`${gCommon.cols12} alignMiddle bordE d-flex justify-content-center`,
                     `People per ${summaryType}`)
             ]
-    makeRowWithColumns(target, rowId, headerColSpecs, "borderOneSolid mt-3");
+    let headerRow = markAsTableRow(makeRowWithColumns(target, rowId, headerColSpecs, "borderOneSolid mt-3"), 'columnheader');
+    if (!wideVsNarrow) { // one header over the two cells of each narrow row
+        headerRow.children().attr('aria-colspan', 2);
+    }
 
     for (let i=0; i<dataRows.length; i++) {
         let dataRow = dataRows[i];
         let [name, count] = [dataRow.c[0].v, dataRow.c[1].v];
         let percentVal = toPercent(Number(count) / gLists.people.length);
-        let combinedValue = `${count} ${count==1 ? 'person' : 'people'} (${percentVal}%)`;
+        let combinedValue = `${count} ${count==1 ? 'person' : 'people'} (${percentVal})`; // toPercent already adds the %
         let rowColSpecs = wideVsNarrow ?
             [
                 newColumnSpec(`${gCommon.cols8or12} alignMiddle bordE`,
@@ -150,7 +154,7 @@ function populateDataRows(dataRows, summaryType, wideVsNarrow) {
                 newColumnSpec(`${gCommon.cols6or12} alignMiddle bordE`, spanify(combinedValue)),
             ];
 
-        makeRowWithColumns(target, rowId+i, rowColSpecs, "borderOneSolid");
+        markAsTableRow(makeRowWithColumns(target, rowId+i, rowColSpecs, "borderOneSolid"));
     }
 }
 function toPercent(floatValue) {

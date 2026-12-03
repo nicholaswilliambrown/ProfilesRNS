@@ -40,7 +40,8 @@ function wideExport(target, blurbs) {
     ];
 
     let rowId = `exportTableWide`;
-    makeRowWithColumns(target, rowId, headerColSpecs, `borderOneSolid mt-3`);
+    target = makeAriaTable(target, 'Export files'); // a11y Y9
+    markAsTableRow(makeRowWithColumns(target, rowId, headerColSpecs, `borderOneSolid mt-3`), 'columnheader');
 
     for (let flavor of ['People', 'Publications', 'Connections']) {
         let blurb = `Download ${flavor} data as CSV`;
@@ -57,7 +58,7 @@ function wideExport(target, blurbs) {
             newColumnSpec(`${gCommon.cols10or12} alignMiddle bordE`,
                 blurbs[flavor]),
         ];
-        makeRowWithColumns(target, rowId + '-' + flavor, rowColSpecs, `borderOneSolid`);
+        markAsTableRow(makeRowWithColumns(target, rowId + '-' + flavor, rowColSpecs, `borderOneSolid`));
     }
 }
 
@@ -66,7 +67,8 @@ function narrowExport(target, blurbs) {
         newColumnSpec(`${gCommon.cols12} alignMiddle bordE d-flex justify-content-center bold`,
             'Files and Descriptions')];
     let rowId = `exportTableNarrow`;
-    makeRowWithColumns(target, rowId, headerColSpecs, `borderOneSolid mt-3`);
+    target = makeAriaTable(target, 'Export files'); // a11y Y9
+    markAsTableRow(makeRowWithColumns(target, rowId, headerColSpecs, `borderOneSolid mt-3`), 'columnheader');
 
     for (let flavor of ['People', 'Publications', 'Connections']) {
         let flavorButton = $(`<button type="button" flavor="${flavor}" class="link-ish bold">${flavor}:</button>`);
@@ -79,7 +81,7 @@ function narrowExport(target, blurbs) {
         let valueDiv = $('<div></div>');
         valueDiv.append(flavorButton).append(` ${blurbs[flavor]}`);
         let rowColSpecs = [newColumnSpec(`${gCommon.cols12} alignMiddle bordE`, valueDiv)];
-        makeRowWithColumns(target, rowId + '-' + flavor, rowColSpecs, `borderOneSolid`);
+        markAsTableRow(makeRowWithColumns(target, rowId + '-' + flavor, rowColSpecs, `borderOneSolid`));
     }
 }
 

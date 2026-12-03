@@ -40,6 +40,13 @@ button.whyButton {
     padding: 0;
     font: inherit;
 }
+/* everything-else results: "Filter by Type" options are <button>s; look like the old links */
+button.filterButton {
+    background: none;
+    padding: 0;
+    font: inherit;
+    text-align: start;
+}
 
 
 .hover_bold:hover {

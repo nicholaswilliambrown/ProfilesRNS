@@ -70,8 +70,9 @@ function emitWhyDirectResults(results, target) {
             'One or more keywords matched the following properties of',
             results, target);
 
-        emitWhyResultsHeader(target, 'Property', 'Value');
-        emitWhyDirectMatches(matches, target);
+        let table = makeAriaTable(target, 'Matching properties'); // a11y Y9
+        emitWhyResultsHeader(table, 'Property', 'Value');
+        emitWhyDirectMatches(matches, table);
     }
 }
 function emitResultsIntro(blurb, results, target) {
@@ -91,8 +92,9 @@ function emitWhyIndirectResults(results, target) {
             'One or more keywords matched the following items that are connected to',
             results, target);
 
-        emitWhyResultsHeader(target, 'Item Type', 'Name');
-        emitWhyIndirectMatches(matches, target);
+        let table = makeAriaTable(target, 'Matching connected items'); // a11y Y9
+        emitWhyResultsHeader(table, 'Item Type', 'Name');
+        emitWhyIndirectMatches(matches, table);
     }
 }
 function makeWhyColspecs(isBold) {
@@ -108,6 +110,7 @@ function emitWhyResultsHeader(target, title1, title2) {
 
     let rowId = `whyResultsHeader`;
     let row = makeRowWithColumns(target, rowId, colspecsBold, "borderOneSolid bordT mt-3");
+    markAsTableRow(row, 'columnheader');
 
     row.find(`#${rowId}Col0`).html(title1);
     row.find(`#${rowId}Col1`).html("<span class='whyResultsHeaderCol1'>" + title2 + "</span>");
@@ -121,6 +124,7 @@ function emitWhyDirectMatches(matches, target) {
 
         let rowId = `directMatches${i}`;
         let row = makeRowWithColumns(target, rowId, colspecsMeek, "borderOneSolid bordE");
+        markAsTableRow(row);
 
         row.find(`#${rowId}Col0`).html(escapeHTML(item.Name));
         row.find(`#${rowId}Col1`).html(escapeHTML(item.Value));
@@ -136,6 +140,7 @@ function emitWhyIndirectMatches(matches, target) {
 
         let rowId = `indirectMatches${i}`;
         let row = makeRowWithColumns(target, rowId, colspecsMeek, "borderOneSolid bordE");
+        markAsTableRow(row);
 
         let urlEntry = createAnchorElement(item.Label, item.URI);
         row.find(`#${rowId}Col0`).html(escapeHTML(item.ClassName));

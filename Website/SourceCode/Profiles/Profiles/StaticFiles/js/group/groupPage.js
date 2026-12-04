@@ -203,7 +203,7 @@ async function setupGroupExploreRhs(module) {
     for (; i<gGroup.membersListUpperLimit && i<sortedMembers.length; i++) {
         member = sortedMembers[i];
         let name = `${member.LastName}, ${member.FirstName}`;
-        let a = createAnchorElement(name, member.URL);
+        let a = createAnchorElement(name, member.URL, 'target24');
         divEltTo(a, exploreDiv);
     }
     if (i==gGroup.membersListUpperLimit && i<sortedMembers.length) {

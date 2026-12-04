@@ -40,7 +40,7 @@ function detailsParseWide(target, jsonData) {
         let url = conn.URL;
 
         let name = conn.DisplayName;
-        let nameA = createAnchorElement(name, url);
+        let nameA = createAnchorElement(name, url, 'target24');
 
         let lastPubYear = conn.LastPubYear;
         let count = conn.Count
@@ -48,7 +48,7 @@ function detailsParseWide(target, jsonData) {
 
         let whyPath = conn.WhyPath;
 
-        let whyAnchor = createAnchorElement('Why?', whyPath);
+        let whyAnchor = createAnchorElement('Why?', whyPath, 'target24');
 
         let rowId = `details-${i}`;
         row = makeRowWithColumns(wideDiv, rowId, colspecs,
@@ -80,7 +80,7 @@ function detailsParseNarrow(target, jsonData) {
         let url = conn.URL;
 
         let name = conn.DisplayName;
-        let nameA = createAnchorElement(name, url);
+        let nameA = createAnchorElement(name, url, 'target24');
 
         let lastPubYear = conn.LastPubYear;
         let count = conn.Count
@@ -88,7 +88,7 @@ function detailsParseNarrow(target, jsonData) {
 
         let whyPath = conn.WhyPath;
 
-        let whyAnchor = createAnchorElement('Why?', whyPath);
+        let whyAnchor = createAnchorElement('Why?', whyPath, 'target24');
         let wideVsNarrow = false;
 
         twoColumnInfo(cell, spanify("Name", 'boldGreen'), nameA,

@@ -119,7 +119,7 @@ function emitRhsSection(options) {
         let itemDisplay;
         let name = item[nameField];
         if (item.URL) {
-            itemDisplay = createAnchorElement(name, item.URL);
+            itemDisplay = createAnchorElement(name, item.URL, 'target24');
         } else {
             itemDisplay = spanify(name);
         }

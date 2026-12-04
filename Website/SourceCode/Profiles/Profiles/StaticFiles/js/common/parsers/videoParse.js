@@ -22,7 +22,7 @@ function videosParser(json, moduleTitle, miscInfo, explicitTarget) {
         let iframe = $(`<iframe 
                 class="video-iframe ${mediaClass}" 
                 src="${escapeHTML(safeUrl(url))}" 
-                title="YouTube video player (${i})" 
+                title="${escapeHTML(elt.name ? `Video: ${elt.name}` : `YouTube video ${i + 1}`)}" 
                 frameborder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                 allowfullscreen></iframe>`);

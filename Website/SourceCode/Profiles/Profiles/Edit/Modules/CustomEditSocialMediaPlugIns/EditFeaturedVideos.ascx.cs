@@ -186,7 +186,7 @@ namespace Profiles.Edit.Modules.CustomEditSocialMediaPlugIns
                 lnkDelete = (ImageButton)e.Row.Cells[2].FindControl("lnkDelete");
 
 
-                litPreview.Text = "<iframe width=\"125px\" height=\"75px\"  src=\"https://www.youtube.com/embed/" + videostate.id + "?autoplay=0&rel=0\"></iframe>";
+                litPreview.Text = "<iframe title=\"Video preview: " + System.Web.HttpUtility.HtmlAttributeEncode(videostate.name) + "\" width=\"125px\" height=\"75px\"  src=\"https://www.youtube.com/embed/" + videostate.id + "?autoplay=0&rel=0\"></iframe>";
             }
 
             if (e.Row.RowType == DataControlRowType.DataRow && (e.Row.RowState & DataControlRowState.Edit) == DataControlRowState.Edit)
@@ -194,7 +194,7 @@ namespace Profiles.Edit.Modules.CustomEditSocialMediaPlugIns
                 txtVideoDescription = (TextBox)e.Row.Cells[0].FindControl("txtVideoDescription");
                 txtVideoDescription.Text = videostate.name;
 
-                litPreview.Text = "<iframe width=\"125px\" height=\"75px\" border=\"0px\"  src=\"https://www.youtube.com/embed/" + videostate.id + "?autoplay=0&rel=0\"></iframe>";
+                litPreview.Text = "<iframe title=\"Video preview: " + System.Web.HttpUtility.HtmlAttributeEncode(videostate.name) + "\" width=\"125px\" height=\"75px\" border=\"0px\"  src=\"https://www.youtube.com/embed/" + videostate.id + "?autoplay=0&rel=0\"></iframe>";
             }
         }
         protected void GridViewVideos_RowEditing(object sender, GridViewEditEventArgs e)

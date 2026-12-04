@@ -25,7 +25,7 @@ function presentationsParser(json, moduleTitle, miscInfo, explicitTarget) {
                 let iframe = $(`<iframe 
                     class="video-iframe" 
                     src="https://www.slideshare.net/slideshow/embed_code/key/${escapeHTML(embedKey)}?startSlide=1" 
-                    title="Presentation (${i})" 
+                    title="${escapeHTML(title ? `Slides: ${title}` : `Presentation ${i + 1}`)}" 
                     allowfullscreen></iframe>`);
                 let thumbImg = $(`<img alt="Show presentation: ${escapeHTML(title)}" class="video-thumb" src="${escapeHTML(thumb)}">`);
                 let label = $(`<span class="video-name">${escapeHTML(title)}</span>`)

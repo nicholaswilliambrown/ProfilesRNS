@@ -256,8 +256,8 @@ button.link-ish.greenButton { /* the function-driven Explore buttons (a11y Y7): 
     }
 
 .exploreBlurbDiv {
-    line-height: 11px;
-    font-size: 10px;
+    line-height: 14px;
+    font-size: 12px;
     font-weight: 400;
     margin-bottom: 5px;
 }
@@ -282,23 +282,6 @@ button.link-ish.greenButton { /* the function-driven Explore buttons (a11y Y7): 
     .explore_connection_link:hover {
         box-shadow: 0 6px 2px -2px gray !important;
     }
-/** useful for diagnosing responsiveness **/
-#widthButton {
-    display: block; /* Hidden by default */
-    position: fixed; /* Fixed/sticky position */
-    bottom: 150px; /* Place the button at the top of the page */
-    right: 30px; /* Place the button 30px from the right */
-    z-index: 99; /* Make sure it does not overlap */
-    border: none; /* Remove borders */
-    outline: none; /* Remove outline */
-    background-color: #ccc; /* Set a background color */
-    color: black; /* Text color */
-    cursor: pointer; /* Add a mouse pointer on hover */
-    padding: 15px; /* Some padding */
-    border-radius: 10px; /* Rounded corners */
-    font-size: x-small;
-}
-
 .stripe {
     background-color: #f7f3ef;
 }
@@ -338,14 +321,10 @@ button.link-ish.greenButton { /* the function-driven Explore buttons (a11y Y7): 
     cursor: pointer; /* Add a mouse pointer on hover */
     padding: 7px; /* Some padding */
     border-radius: 10px; /* Rounded corners */
-    font-size: xx-small;
+    font-size: 12px;
 }
-.xxSmall {
-    font-size: xx-small;
-}
-
-.xxSmall {
-    font-size: xx-small;
+.xxSmall { /* the name is historical: raised from xx-small (a11y B4) */
+    font-size: 12px;
 }
 
 .rtnBtn:hover {

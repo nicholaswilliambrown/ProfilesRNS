@@ -12,7 +12,7 @@ function opportunityParser(json, moduleTitle, miscInfo, explicitTarget) {
         let url = `/profiles/studentopportunities/Detail?id=${encodeURIComponent(elt.StudentOpportunityId)}`;
 
         opportunityInnerPayloadDiv.append(p);
-        let loginSpan = gCommon.loggedIn ? "" : '<span className="f10">[login at prompt]</span>'
+        let loginSpan = gCommon.loggedIn ? "" : '<span>[login at prompt]</span>'
         let html = `
             <a class="link-ish" href="${escapeHTML(url)}">${escapeHTML(elt.Title)}</a> 
             ${loginSpan}

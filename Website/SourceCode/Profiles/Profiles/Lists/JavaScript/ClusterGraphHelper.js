@@ -49,7 +49,7 @@ function setupNetworkBrowser() {
             ${network_browser._cfg.elSelector} svg .gnode {
                 cursor: move;
                 font-family: sans-serif;
-                font-size: 10px
+                font-size: 12px
             }`);
                 injectedSS.sheet.insertRule(`
             ${network_browser._cfg.elSelector} svg .base {

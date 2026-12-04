@@ -3,5 +3,5 @@
     font-size: 14px;
 }
 .explore_connection_link_sm {
-    font-size: 9px;
+    font-size: inherit; /* same size as the Explore buttons (button.link-ish.greenButton font: inherit), a11y B4 */
 }

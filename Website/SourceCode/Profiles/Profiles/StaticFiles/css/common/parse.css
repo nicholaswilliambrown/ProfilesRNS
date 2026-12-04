@@ -16,7 +16,7 @@
 }
 
 .__dimensions_Badge_Image {
-    font-size: 10px !important;
+    font-size: 12px !important;
     font-family: arial !important;
 }
 .__dimensions_Badge_stat_icon {
@@ -34,7 +34,7 @@
     text-decoration: none;
     line-height: 13px;
     text-align: end;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: normal;
     color: #333;
 }

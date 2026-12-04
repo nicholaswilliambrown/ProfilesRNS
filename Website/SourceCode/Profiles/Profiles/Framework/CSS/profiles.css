@@ -507,8 +507,8 @@ div#catalyst-footer {
 
     .profiles .profilesContentPassive .passiveSectionHead .passiveSectionHeadDescription {
         font-weight: normal;
-        font-size: 10px;
-        line-height: 11px;
+        font-size: 12px;
+        line-height: 14px;
         color: #333;
         margin: 4px 0 2px 0;
         display: none;
@@ -881,25 +881,6 @@ div#catalyst-footer {
     text-align: right;
     vertical-align: top;
     width: 80px;
-}
-
-.grow div {
-    padding: 5px 5px 5px 5px;
-    border-radius: 10px;
-    height: 14px;
-    margin: 5px 1% 5px 1%;
-    float: left;
-    position: relative;
-    transition: height 0.5s;
-    -webkit-transition: height 0.5s;
-    text-align: center;
-    overflow: hidden;
-    font-size: 9px;
-    font-weight: lighter;
-}
-
-.grow:hover div {
-    height: 20px;
 }
 
 

@@ -113,11 +113,6 @@ button.toggleGraphLink {
         margin-bottom: 8px !important;
     }
 
-.f10 {
-    color: black;
-    font-size: 10px;
-}
-
 .thick2 {
     height: 2px !important;
     margin-top: 8px !important;
@@ -128,10 +123,6 @@ button.toggleGraphLink {
     margin-right: 8px;
 }
 /*   info popup **********/
-.popup-small {
-    font-size: 6px;
-}
-
 /** https://stackoverflow.com/questions/72036583/how-to-remove-focus-outline-on-clicked-checkbox-but-not-keyboard-focus **/
 .bs-pop:focus {
     outline: none !important;
@@ -142,7 +133,7 @@ button.toggleGraphLink {
 }
 
 .popClose {
-    font-size: xx-small !important;
+    font-size: 12px !important;
     text-align: center;
 }
 

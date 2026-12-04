@@ -8,13 +8,14 @@ function similarsListParser(data) {
 
     let rowId = "listItems";
     let colSpecs = [
-        newColumnSpec(`${gCommon.cols4or12}`, $('<div></div>')),
-        newColumnSpec(`${gCommon.cols8or12}`, $('<div></div>')),
+        // <li>s need a <ul> around them (a11y, axe listitem); ps-0 mb-0 keeps the old look
+        newColumnSpec(`${gCommon.cols4or12}`, $('<ul class="ps-0 mb-0"></ul>')),
+        newColumnSpec(`${gCommon.cols8or12}`, $('<ul class="ps-0 mb-0"></ul>')),
     ];
     let bigRow = makeRowWithColumns(resultDiv, rowId, colSpecs, "ps-4");
 
-    let firstHalf = bigRow.find(`#${rowId}Col0`);
-    let secondHalf = bigRow.find(`#${rowId}Col1`);
+    let firstHalf = bigRow.find(`#${rowId}Col0 > ul`);
+    let secondHalf = bigRow.find(`#${rowId}Col1 > ul`);
     let size = data.length;
 
     data = reverseSortArrayByWeight(data);

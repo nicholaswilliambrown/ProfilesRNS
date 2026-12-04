@@ -104,7 +104,7 @@ header._ci_shared_asset.tool-page .inner a.main-logo {
 }
 
 .SupportText {
-    font-size: 11px;
+    font-size: 12px;
     margin-top: 12px;
     padding: 16px 0 0 0;
     color: #333;
@@ -548,7 +548,7 @@ div#catalyst-footer {
 }
 
 .passiveHeaderInfo {
-    font-size: 11px;
+    font-size: 12px;
     text-align: left;
     padding-bottom: 6px;
 }
@@ -560,7 +560,7 @@ div#catalyst-footer {
 }
 
     .passiveSectionBodyDetails a {
-        font-size: 11px;
+        font-size: 12px;
     }
 
 .passiveSectionLine {
@@ -602,7 +602,7 @@ div#catalyst-footer {
 }
 
 .connectionItemSubText {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 
@@ -635,7 +635,7 @@ div#catalyst-footer {
 
 .connectionSubDescription {
     font-weight: normal;
-    font-size: 11px;
+    font-size: 12px;
     padding: 5px;
     text-align: center !important;
 }

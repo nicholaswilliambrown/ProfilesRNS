@@ -7,7 +7,7 @@
 .act { margin-bottom: 10px; padding: 0 0 8px; clear: left; border-bottom: 1px solid #ccc; min-height: 48px; }
 .act-heading {    padding-bottom: 8px;    font-weight: bold;}
 .act-user { line-height: 15px; }
-.act-userdate .date { color: #506380; font-size: 11px; overflow: hidden;}
+.act-userdate .date { color: #506380; font-size: 12px; overflow: hidden;}
 .act-image { float: left; height: 45px; padding-right: 5px; overflow-y: hidden; }
 .act-msg { clear: left; padding-top: 6px; }
 .panelMain .activities { margin-top: 30px; }

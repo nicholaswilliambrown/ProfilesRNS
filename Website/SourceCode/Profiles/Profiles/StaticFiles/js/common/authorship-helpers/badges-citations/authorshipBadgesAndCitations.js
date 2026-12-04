@@ -1,20 +1,18 @@
 function addBadgeSpans(linkItems, pub) {
     let bibo = pub.bibo_pmid;
     if (bibo) {
-        let badgeSpan = $(`<span class="ms-4 me-4"><a class="__dimensions_badge_embed__" 
+        // the badge scripts put their own link inside these, so they are spans, not links:
+        // an <a href="#"> around that link was a link inside a link (a11y B5)
+        let badgeSpan = $(`<span class="ms-4 me-4"><span class="__dimensions_badge_embed__" 
                                                         data-hide-zero-citations="true" 
                                                         data-style="small_rectangle" 
-                                                        data-pmid="${escapeHTML(bibo)}"
-                                                        href="#"
-                                                        aria-label="dimensions for ${escapeHTML(bibo)}"></a></span>`);
+                                                        data-pmid="${escapeHTML(bibo)}"></span></span>`);
 
-        let embedSpan = $(`<a class='altmetric-embed me-2' data-link-target='_blank' 
+        let embedSpan = $(`<span class='altmetric-embed me-2' data-link-target='_blank' 
                                                             data-badge-popover='bottom' 
                                                             data-badge-type='4'     
                                                             data-hide-no-mentions='true' 
-                                                            data-pmid="${escapeHTML(bibo)}"
-                                                            href="#"
-                                                            aria-label="altmetric for ${escapeHTML(bibo)}"></a>`);
+                                                            data-pmid="${escapeHTML(bibo)}"></span>`);
 
         linkItems.push(badgeSpan);
         linkItems.push(embedSpan);
@@ -30,7 +28,7 @@ async function addDimensionsBadgesAndCheckLabel() {
         $(".__dimensions_Badge_Image").prepend(`<img alt="dimensions citations" class="__cits__" 
                 src=${gBrandingConstants.jsPersonImageFiles}citations.png>`);
 
-        $(".__db_score.__db_score_normal").css("font-size", "10px");
+        $(".__db_score.__db_score_normal").css("font-size", "12px"); // not under 12px (a11y B4)
         $(".__db_score.__db_score_normal").css("font-family", "arial");
 
         $('.__dimensions_badge_embed__').each(function () {
@@ -46,11 +44,11 @@ async function addDimensionsBadgesAndCheckLabel() {
 
         // now that it has been generated, style the
         //    'inner' <a> of altmetric
-        $('a.altmetric-embed').find('a').addClass('showFocusAndHover');
-        $('a.__dimensions_badge_embed__').find('a.__dimensions_Link').addClass('showFocusAndHover');
-        $('a.__dimensions_badge_embed__').find('.__cits__').addClass('wrap3');
-        $('a.__dimensions_badge_embed__').find('.__db_score').addClass('wrap3');
-        $('a.__dimensions_badge_embed__').find('.__dimensions_png').hide();
+        $('.altmetric-embed').find('a').addClass('showFocusAndHover');
+        $('.__dimensions_badge_embed__').find('a.__dimensions_Link').addClass('showFocusAndHover');
+        $('.__dimensions_badge_embed__').find('.__cits__').addClass('wrap3');
+        $('.__dimensions_badge_embed__').find('.__db_score').addClass('wrap3');
+        $('.__dimensions_badge_embed__').find('.__dimensions_png').hide();
     });
 }
 

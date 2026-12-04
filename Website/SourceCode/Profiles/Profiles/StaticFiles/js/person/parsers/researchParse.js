@@ -72,7 +72,7 @@ function researcherParser(json, moduleTitle, miscInfo, explicitTarget) {
 
     let blurb = $(`<p>The research activities and funding listed below are automatically derived 
                 from NIH ExPORTER and other sources, which might result in incorrect or missing 
-                items. Faculty can <a href="${gCommon.loginUrl}">login</a> to make corrections and additions.</p>`);
+                items. Faculty can <a class="link-ish inTextUnderline" href="${escapeHTML(gCommon.loginUrl)}">login</a> to make corrections and additions.</p>`);
     innerPayloadDiv.append(blurb);
 
     let mostRecent = $('<button class="link-ish" id="researchRecent">Most Recent</button>');

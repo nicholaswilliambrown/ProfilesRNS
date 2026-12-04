@@ -261,15 +261,15 @@ namespace Profiles.Proxy.Modules.SearchProxies
                     Literal litPage = (Literal)e.Row.FindControl("litPage");
 
                     if (CurrentPage > 1)
-                        litFirst.Text = "<a onClick='JavaScript:GotoFirstPage(); return false;'><img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_first.gif" + "'/></a><a href='JavaScript:GotoPreviousPage();'><img style='margin-left:5px;;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_prev.gif" + "'/><span style='padding-left:5px;font-size:11px;'>Prev</span></a>";
+                        litFirst.Text = "<a onClick='JavaScript:GotoFirstPage(); return false;'><img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_first.gif" + "'/></a><a href='JavaScript:GotoPreviousPage();'><img style='margin-left:5px;;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_prev.gif" + "'/><span style='padding-left:5px;font-size:12px;'>Prev</span></a>";
                     else
-                        litFirst.Text = "<img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_first_d.gif" + "' /> <img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_prev_d.gif" + "' /><span style='padding-left:5px;font-size:11px;'>Prev</span>";
+                        litFirst.Text = "<img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_first_d.gif" + "' /> <img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_prev_d.gif" + "' /><span style='padding-left:5px;font-size:12px;'>Prev</span>";
 
 
                     if (this.CurrentPage <= (this.TotalPages - 1))
                         litLast.Text = "<a onClick='javascript:GotoNextPage();return false;'>Next<img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_next.gif'/></a><a href='JavaScript:GotoLastPage();' ><img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_last.gif'/></a>";
                     else
-                        litLast.Text = "<img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_next_d.gif" + "'/><img style='margin-left:5px;margin-bottom:2px;'  src='" + Root.Domain + "/framework/images/arrow_last_d.gif" + "'/><span style='padding-left:5px;font-size:11px;'>Next</span>";
+                        litLast.Text = "<img style='margin-left:5px;margin-bottom:2px;' src='" + Root.Domain + "/framework/images/arrow_next_d.gif" + "'/><img style='margin-left:5px;margin-bottom:2px;'  src='" + Root.Domain + "/framework/images/arrow_last_d.gif" + "'/><span style='padding-left:5px;font-size:12px;'>Next</span>";
 
                     int displaypage = 1;
                     if (this.CurrentPage != 0)

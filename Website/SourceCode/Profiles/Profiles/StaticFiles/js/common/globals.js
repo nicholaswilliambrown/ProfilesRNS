@@ -147,7 +147,7 @@ gCommon.spanTriangleDown = `<span> &#9662;</span>`;
 let gMapTab = {};
 
 let gTimelineTab = {};
-gTimelineTab.yearWidth = 22;      // eg 2014
+gTimelineTab.yearWidth = 27;      // eg 2014, at the 12px .oneLabel size (a11y B4)
 gTimelineTab.shortYearWidth = 13; // smaller for '14
 
 let gConcepts = {};

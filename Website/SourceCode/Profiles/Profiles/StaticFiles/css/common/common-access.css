@@ -112,3 +112,13 @@ table.timelineDataTable {
 [data-click-focus]:focus {
     outline: none;
 }
+
+/* links listed one per line (network boxes, co-author / similar-people / concept lists, concept
+   cloud, details tables): at least 24px tall, so neighbouring rows' click areas don't crowd each
+   other (a11y G1, WCAG 2.2 target size). JS adds target24 where these lists are built. */
+a.target24,
+a.explore_connection_label {
+    display: inline-block;
+    line-height: 18px;
+    padding-block: 3px;
+}

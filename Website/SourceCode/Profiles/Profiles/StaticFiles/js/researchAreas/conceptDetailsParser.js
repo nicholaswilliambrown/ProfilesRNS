@@ -53,12 +53,12 @@ function conceptDetailsWide(data, wideDiv) {
         }
 
         let url = `${conn.URL}`;
-        let nameEntry = createAnchorElement(conn.Name, url,stripeClass);
+        let nameEntry = createAnchorElement(conn.Name, url, `${stripeClass} target24`);
 
         let weight = Number(conn.Weight).toFixed(3);
 
         let whyPath = conn.WhyURL;
-        let whyAnchor = createAnchorElement('Why?', `${whyPath}`);
+        let whyAnchor = createAnchorElement('Why?', `${whyPath}`, 'target24');
 
         let rowId = `details-wide-${i}`;
         row = makeRowWithColumns(wideDiv, rowId, colspecs,
@@ -91,12 +91,12 @@ function conceptdDetailsNarrow(data, narrowDiv) {
         narrowDiv.append(cell);
 
         let url = `${conn.URL}`;
-        let nameEntry = createAnchorElement(conn.Name, url);
+        let nameEntry = createAnchorElement(conn.Name, url, 'target24');
 
         let weight = spanify(Number(conn.Weight).toFixed(3));
 
         let whyPath = conn.WhyURL;
-        let whyAnchor = createAnchorElement('Why?', `${whyPath}`);
+        let whyAnchor = createAnchorElement('Why?', `${whyPath}`, 'target24');
 
         let wideVsNarrow = false;
 

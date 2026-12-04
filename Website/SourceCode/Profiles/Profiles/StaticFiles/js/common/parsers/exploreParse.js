@@ -47,6 +47,9 @@ function exploreFullParser(moduleJson, postSkeleton) {
             let label = connection.Label;
             let url = connection.URL;
 
+            // WCAG 2.2 target size (2.5.8, a11y G1): links stacked one per line need their centres
+            // at least 24px apart, so common-access.css makes each .explore_connection_label row 24px
+            // tall. Tighter rows would fail 2.2 (WCAG 2.1 has no such rule).
             exploreDiv.append($(`<div><a href="${escapeHTML(safeUrl(url))}" class="link-ish explore_connection_label">${escapeHTML(label)}</a></div>`));
         }
     }

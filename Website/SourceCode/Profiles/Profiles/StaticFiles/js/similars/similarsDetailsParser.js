@@ -40,12 +40,12 @@ function similarsDetailsWide(data, wideDiv) {
         let alsoCo = conn.CoAuthor ? "Yes" : "";
 
         let url = `${conn.URL}`;
-        let nameEntry = createAnchorElement(conn.DisplayName, url);
+        let nameEntry = createAnchorElement(conn.DisplayName, url, 'target24');
 
         let weight = Number(conn.Weight).toFixed(3);
 
         let whyPath = conn.WhyPath;
-        let whyAnchor = createAnchorElement('Why?', `${whyPath}`);
+        let whyAnchor = createAnchorElement('Why?', `${whyPath}`, 'target24');
 
         let rowId = `details-${i}`;
         row = makeRowWithColumns(wideDiv, rowId, colspecs,
@@ -73,12 +73,12 @@ function similarsDetailsNarrow(data, narrowDiv) {
         let alsoCo = conn.CoAuthor ? "Yes" : "";
 
         let url = `${conn.URL}`;
-        let nameEntry = createAnchorElement(conn.DisplayName, url);
+        let nameEntry = createAnchorElement(conn.DisplayName, url, 'target24');
 
         let weight = Number(conn.Weight).toFixed(3);
 
         let whyPath = conn.WhyPath;
-        let whyAnchor = createAnchorElement('Why?', `${whyPath}`);
+        let whyAnchor = createAnchorElement('Why?', `${whyPath}`, 'target24');
 
         let wideVsNarrow = false;
 

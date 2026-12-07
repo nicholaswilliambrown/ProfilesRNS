@@ -108,12 +108,13 @@ function addFields(linkItems, pub) {
             }
 
             // the visible text is a 3-letter code (and two fields can share one, eg "Bio"),
-            //   so the name comes from the same full name the tooltip shows
+            //   so the name adds the same full name the tooltip shows. It starts with the
+            //   code itself, so "click Med" works by voice (a11y, WCAG 2.5.3 label in name)
             let fieldButton = $(`<button data-bs-toggle="tooltip" 
                             data-bs-placement="top" 
                             data-bs-custom-class="${fieldStyleClass}" 
                             title="${escapeHTML(fieldFullName)}" 
-                            aria-label="Filter by ${escapeHTML(fieldFullName)}" 
+                            aria-label="${escapeHTML(fieldAbbr)}: filter by ${escapeHTML(fieldFullName)}" 
                             aria-pressed="false" 
                             class="me-2 fieldOrTrans ${fieldFilterClass} ${fieldStyleClass}">${escapeHTML(fieldAbbr)}</button>`);
             fieldButton.on('click', function() {
@@ -142,8 +143,12 @@ function addTranslations(linkItems, pub) {
         // remove abbreviation formatting
         let transClass = trans.className;
         let transAbbrev = trans.abbr;
-        // abbr can be markup (<i><b>PH</b></i>); ttip, when present, is the full name
-        let transAriaLabel = `Filter by ${escapeHTML(trans.ttip || $('<span>').html(transAbbrev).text())}`;
+        // abbr can be markup (<i><b>PH</b></i>); ttip, when present, is the full name.
+        // The name starts with the visible text, eg "PH: filter by Public Health" (WCAG 2.5.3)
+        let transAbbrevText = $('<span>').html(transAbbrev).text();
+        let transAriaLabel = trans.ttip ?
+            `${escapeHTML(transAbbrevText)}: filter by ${escapeHTML(trans.ttip)}` :
+            `Filter by ${escapeHTML(transAbbrevText)}`;
         if (trans.ttip) {
             let ttClass = `${transClass}Tt`;
             transButton = $(`<button data-bs-toggle="tooltip" 

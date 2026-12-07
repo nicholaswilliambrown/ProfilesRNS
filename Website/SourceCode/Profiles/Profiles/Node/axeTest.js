@@ -1,16 +1,20 @@
 const fs = require('fs');
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-// usage: node axeTest.js [-v] [-local] [page ...]
+// usage: node axeTest.js [-v | -s] [-just2] [page ...]
 //   -v      lists every failing element, not just the counts
-//   -local  scans http://localhost:55956 (your IIS Express) instead of the live site;
-//           its pages have no /Profiles prefix, eg  node axeTest.js -local /display/38278
+//   -s      summary: each failing rule's description, impact and help link, without the elements
+//   -just2  scans http://localhost:55956 (your IIS Express) instead of the live site;
+//           its pages have no /Profiles prefix, eg  node axeTest.js -just2 /display/38278
 // works on the Mac and in Windows (uses Edge or Chrome, whichever it finds)
 const path = require('path');
 const args = process.argv.slice(2);
 const verbose = args.includes('-v');
-const local = args.includes('-local');
-const pageArgs = args.filter(a => a !== '-v' && a !== '-local');
-const B = local ? 'http://localhost:55956' : 'https://connects.catalyst.harvard.edu/Profiles';
+const summary = args.includes('-s');
+const just2 = args.includes('-just2');
+const pageArgs = args.filter(a => a !== '-v' && a !== '-s' && a !== '-just2');
+const unknown = pageArgs.filter(a => a.startsWith('-'));
+if (unknown.length) { console.log(`Unknown option ${unknown.join(' ')}: use -v, -s or -just2`); process.exit(1); }
+const B = just2 ? 'http://localhost:55956' : 'https://connects.catalyst.harvard.edu/Profiles';
 
 const browserCandidates = process.platform === 'win32' ? [
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -23,11 +27,18 @@ const browserCandidates = process.platform === 'win32' ? [
 ];
 const executablePath = browserCandidates.find(f => fs.existsSync(f));
 if (!executablePath) { console.log('No Edge or Chrome found in:\n  ' + browserCandidates.join('\n  ')); process.exit(1); }
-const pages = pageArgs.length ? pageArgs : local ? ['/search/', '/display/38278'] : [
-    '/search/', '/display/Person/32213', '/display/Person/32213/Network/CoAuthors',
-    '/display/Person/32213/Network/CoAuthors/details', '/display/Person/32213/Network/SimilarTo',
-    '/display/Person/32213/Network/ResearchAreas', '/display/Person/32213/Network/ResearchAreas/details',
-];
+const pages = pageArgs.length ? pageArgs :
+                                just2 ? ['/search/', '/display/38278']
+                                        : [
+                                            '/search/',
+                                            '/display/38278',
+                                            '/display/Person/32213',
+                                            '/display/Person/32213/Network/CoAuthors',
+                                            '/display/Person/32213/Network/CoAuthors/details',
+                                            '/display/Person/32213/Network/SimilarTo',
+                                            '/display/Person/32213/Network/ResearchAreas',
+                                            '/display/Person/32213/Network/ResearchAreas/details',
+                                        ];
 (async () => { const puppeteer = (await import('puppeteer-core')).default;
     const browser = await puppeteer.launch({ executablePath, headless: 'new' });
     const out = {};
@@ -43,9 +54,10 @@ const pages = pageArgs.length ? pageArgs : local ? ['/search/', '/display/38278'
             out[url] = r.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl, n: v.nodes.length,
                 nodes: v.nodes.map(n => ({ t: n.target.join(' >> '), html: n.html, why: n.failureSummary || '' })) }));
             console.log(url, out[url].map(v => `${v.id}(${v.n})`).join(' ') || 'clean');
-            if (verbose) {
+            if (verbose || summary) {
                 for (const v of out[url]) {
                     console.log(`\n  ${v.id} [${v.impact}] ${v.help}\n  ${v.helpUrl}`);
+                    if (!verbose) continue;
                     for (const n of v.nodes) {
                         console.log(`    - ${n.t}\n      ${n.html.slice(0, 300).replace(/\s+/g, ' ')}`);
                         console.log('      ' + n.why.replace(/\n\s*/g, '\n      '));

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "axe": "node axeTest.js -v",
-    "axe:local": "node axeTest.js -local -v"
+    "axe:just2": "node axeTest.js -just2 -v"
   },
   "license": "ISC",
   "dependencies": {

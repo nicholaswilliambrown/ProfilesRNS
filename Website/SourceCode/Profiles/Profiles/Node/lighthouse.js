@@ -10,11 +10,12 @@ const path = require('path');
 //   -pages   tests the default page list in testTargets.js (naming pages tests those instead)
 //   -flows   runs the scripted flows in testTargets.js, eg a search and its results page
 //            with both, pages then flows; with neither, just the pages
-// results go to lighthouse.json; works on the Mac and in Windows (uses Edge or Chrome)
+// results go to local_lighthouse.json or prod_lighthouse.json; works on the Mac and in Windows (uses Edge or Chrome)
 const args = process.argv.slice(2);
 const options = ['-v', '-local', '-a', '-mobile', '-html', '-pages', '-flows'];
 const verbose = args.includes('-v');
 const local = args.includes('-local');
+const outputPrefix = local ? 'local_' : 'prod_';
 const withA11y = args.includes('-a');
 const mobile = args.includes('-mobile');
 const html = args.includes('-html');
@@ -139,7 +140,7 @@ async function runFlow(browser, flow, startFlow, config) {
         const result = await lhFlow.createFlowResult();
         result.steps.forEach((s, i) => summarize(s.lhr, keys[i]));
         if (html) {
-            fs.writeFileSync(path.join(reportsDir, 'flow_' + fileName(flow.name) + '.html'), await lhFlow.generateReport());
+            fs.writeFileSync(path.join(reportsDir, outputPrefix + 'flow_' + fileName(flow.name) + '.html'), await lhFlow.generateReport());
         }
     }
     await context.close();
@@ -177,7 +178,7 @@ async function runFlow(browser, flow, startFlow, config) {
             }
         }
     } finally {
-        fs.writeFileSync(path.join(__dirname, 'lighthouse.json'), JSON.stringify(out, null, 1));
+        fs.writeFileSync(path.join(__dirname, `${outputPrefix}lighthouse.json`), JSON.stringify(out, null, 1));
         await browser.close();
     }
 })();

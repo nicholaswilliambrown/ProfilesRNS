@@ -11,11 +11,13 @@ const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 //   -flows  runs the scripted flows (see testTargets.js): pages that need the page before them,
 //           eg search results, which a plain URL shows empty
 //           with both, pages then flows; with neither, just the pages
+// results go to local_results.json or prod_results.json
 // works on the Mac and in Windows (uses Edge or Chrome, whichever it finds)
 const args = process.argv.slice(2);
 const verbose = args.includes('-v');
 const summary = args.includes('-s');
 const local = args.includes('-local');
+const outputPrefix = local ? 'local_' : 'prod_';
 const all = args.includes('-all');
 const runFlows = args.includes('-flows');
 const pageArgs = args.filter(a => !['-v', '-s', '-local', '-all', '-pages', '-flows'].includes(a));
@@ -153,6 +155,6 @@ async function runFlow(browser, flow) {
             await runFlow(browser, flow);
         }
     }
-    fs.writeFileSync(__dirname + '/results.json', JSON.stringify(out, null, 1));
+    fs.writeFileSync(__dirname + `/${outputPrefix}results.json`, JSON.stringify(out, null, 1));
     await browser.close();
 })();

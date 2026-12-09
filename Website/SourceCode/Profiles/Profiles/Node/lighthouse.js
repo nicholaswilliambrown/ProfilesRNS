@@ -34,14 +34,14 @@ const browserCandidates = process.platform === 'win32' ? [
 const chromePath = browserCandidates.find(f => fs.existsSync(f));
 if (!chromePath) { console.log('No Edge or Chrome found in:\n  ' + browserCandidates.join('\n  ')); process.exit(1); }
 const pages = pageArgs.length ? pageArgs : [
-    `/search/`,
-    `/${griffinUrl}`,
-    `/${griffinUrl}/Network/CoAuthors`,
-    `/${griffinUrl}/Network/CoAuthors/details`,
-    `/${griffinUrl}/Network/SimilarTo`,
-    `/${griffinUrl}/Network/ResearchAreas`,
-    `/${griffinUrl}/Network/ResearchAreas/details`,
-];
+                                            `/search/`,
+                                            `/${griffinUrl}`,
+                                            `/${griffinUrl}/Network/CoAuthors`,
+                                            `/${griffinUrl}/Network/CoAuthors/details`,
+                                            `/${griffinUrl}/Network/SimilarTo`,
+                                            `/${griffinUrl}/Network/ResearchAreas`,
+                                            `/${griffinUrl}/Network/ResearchAreas/details`,
+                                        ];
 
 // a score is 0-1 in the report; show it as 0-100 the way the DevTools panel does
 const pct = s => s == null ? '--' : Math.round(s * 100);

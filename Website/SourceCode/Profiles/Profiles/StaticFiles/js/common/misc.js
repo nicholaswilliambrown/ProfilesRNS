@@ -243,7 +243,7 @@ async function captchavate(captchaSuccessFn) {
                                     <div class="mt-4">
                                         <table>
                                             <tr>
-                                                <td class="pb-1">Verify you are human</td>
+                                                <td class="pb-1"><label for="captchaCheck">Verify you are human</label></td>
                                                 <td class="ps-2"><input type="checkbox" id="captchaCheck" /></td>
                                             </tr>
                                         </table>

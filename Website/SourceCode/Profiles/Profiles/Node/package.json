@@ -2,18 +2,22 @@
   "name": "profiles-axe-test",
   "version": "1.0.0",
   "private": true,
-  "description": "axe accessibility scans (WCAG 2.1 A/AA) of Profiles pages. Setup: npm install (or npm ci)",
+  "description": "axe accessibility scans (WCAG 2.1 A/AA) and Lighthouse scores of Profiles pages. Setup: npm install (or npm ci)",
   "main": "axeTest.js",
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "axe": "node axeTest.js -v",
-    "axe:local": "node axeTest.js -local -v"
+    "axe:local": "node axeTest.js -local -v",
+    "lighthouse": "node lighthouse.js -v",
+    "lighthouse:local": "node lighthouse.js -local -v"
   },
   "license": "ISC",
   "dependencies": {
     "axe-core": "^4.14.1",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.7.0",
     "puppeteer-core": "^26.0.0"
   }
 }

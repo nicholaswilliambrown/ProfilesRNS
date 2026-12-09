@@ -76,7 +76,8 @@ function emitWhyDirectResults(results, target) {
     }
 }
 function emitResultsIntro(blurb, results, target) {
-    let personAnchor = whyPersonLink(results);
+    // in a sentence, so underlined, not told apart by color alone (a11y, axe link-in-text-block)
+    let personAnchor = whyPersonLink(results).addClass('inTextUnderline');
     let div = $(`<div class="mt-3">${blurb} </div>`);
     div.append(personAnchor);
     target.append(div);

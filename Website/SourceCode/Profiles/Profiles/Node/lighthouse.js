@@ -25,7 +25,7 @@ const unknown = pageArgs.filter(a => a.startsWith('-'));
 if (unknown.length) { console.log(`Unknown option ${unknown.join(' ')}: use ${options.join(', ')}`); process.exit(1); }
 
 // server, default pages and flows: see testTargets.js (shared with axeTest.js)
-const { testTargets, findBrowser } = require('./testTargets');
+const { testTargets, findBrowser, rowName } = require('./testTargets');
 const { fullUrl, pages: defaultPages, flows } = testTargets(local);
 const executablePath = findBrowser();
 const pages = !runPages ? [] : pageArgs.length ? pageArgs : defaultPages;
@@ -95,7 +95,7 @@ async function runFlow(browser, flow, startFlow, config) {
     try {
         for (const step of flow.steps) {
             stepNo++;
-            const key = `${flow.name}: ${step.scan || 'step ' + stepNo}`;
+            let key = `${flow.name}: ${step.scan || 'step ' + stepNo}`;
             if (step.goto) {
                 if (step.scan) {
                     await lhFlow.navigate(fullUrl(step.goto), { name: key });
@@ -107,6 +107,10 @@ async function runFlow(browser, flow, startFlow, config) {
             }
             const sel = step.type || step.click;
             await page.waitForSelector(sel, { visible: true, timeout: 30000 });
+            if (step.rowName) {
+                const name = await rowName(page, sel);
+                if (name) key += ` - ${name}`;
+            }
             if (step.type) {
                 await page.type(sel, step.text);
             } else if (!step.nav) {

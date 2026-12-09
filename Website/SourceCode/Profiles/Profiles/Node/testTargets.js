@@ -39,6 +39,8 @@ function testTargets(local) {
     //   goto: path      open a page          type: selector + text   type into a field
     //   click: selector clicks the first match; nav: true waits for the next page to load
     //   scan: label     tests the page the step ends on, reported as "flow name: label"
+    //   rowName: true   adds the name in the clicked element's row to that label, eg which
+    //                   co-author or search result a "Why?" leads to
     const searchTerm = 'informatics';
     // the first "Why?": a button in the current code; the live site's older span until it's updated
     const whySelector = '.whyButton, span.link-ish::-p-text(Why?)';
@@ -47,14 +49,14 @@ function testTargets(local) {
             { goto: '/search/' },
             { type: '#peopleSearchInput', text: searchTerm },
             { click: '#peopleSearchButton', nav: true, scan: 'results' },
-            { click: whySelector, nav: true, scan: 'why' },
+            { click: whySelector, nav: true, scan: 'why', rowName: true },
         ] },
         { name: 'everything search', steps: [
             { goto: '/search/' },
             { click: '#all-tab' },
             { type: '#allSearchInput', text: searchTerm },
             { click: '#allSearchButton', nav: true, scan: 'results' },
-            { click: whySelector, nav: true, scan: 'why' },
+            { click: whySelector, nav: true, scan: 'why', rowName: true },
         ] },
         // a connection page is reached by a "Why?" link in the details table (a[href*="/display/"]
         // would match the person's own profile link first). It first shows a "Verify you are
@@ -62,11 +64,11 @@ function testTargets(local) {
         // check screen; test the content by hand (eg axe DevTools after ticking it)
         { name: 'co-author connection', steps: [
             { goto: `/display/${griffinDisplayId}/Network/CoAuthors/details` },
-            { click: 'a.link-ish::-p-text(Why?)', nav: true, scan: 'connection (robot check)' },
+            { click: 'a.link-ish::-p-text(Why?)', nav: true, scan: 'connection (robot check)', rowName: true },
         ] },
         { name: 'research area connection', steps: [
             { goto: `/display/${griffinDisplayId}/Network/ResearchAreas/details` },
-            { click: 'a.link-ish::-p-text(Why?)', nav: true, scan: 'connection (robot check)' },
+            { click: 'a.link-ish::-p-text(Why?)', nav: true, scan: 'connection (robot check)', rowName: true },
         ] },
     ];
 
@@ -90,4 +92,18 @@ function findBrowser() {
     return found;
 }
 
-module.exports = { testTargets, findBrowser };
+// the name a click is about: a search result's "Why did <name> match?" label, else the first
+// link in the clicked element's row (a details table's person or concept); '' if neither
+async function rowName(page, sel) {
+    const el = await page.$(sel);
+    if (!el) return '';
+    return el.evaluate(e => {
+        const m = (e.getAttribute('aria-label') || '').match(/^Why did (.+) match\?$/);
+        if (m) return m[1];
+        const row = e.closest('tr, [role=row], .row');
+        const a = row && row.querySelector('a');
+        return a ? a.textContent.trim() : '';
+    });
+}
+
+module.exports = { testTargets, findBrowser, rowName };

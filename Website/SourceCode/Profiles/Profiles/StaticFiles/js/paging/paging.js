@@ -159,7 +159,8 @@ Paging.prototype.emitPrevNext = function(columnTarget, searchResults) {
                     <img alt="" class="link-ish prevNext tableHeaderPagingRow" src="${img('arrow_first.gif')}">
                     <img alt="" class="disablePageNav prevNext" src="${img('arrow_first_d.gif')}">
                 </button>`);
-    let prev =  $(`<button type="button" id="prev" class="pagingButton ms-2" aria-label="Previous page">
+    // "Prev page", not "Previous page": the name must contain the visible word Prev (WCAG 2.5.3)
+    let prev =  $(`<button type="button" id="prev" class="pagingButton ms-2" aria-label="Prev page">
                     <img alt="" class="link-ish prevNext tableHeaderPagingRow" src="${img('arrow_prev.gif')}">
                     <img alt="" class="disablePageNav prevNext" src="${img('arrow_prev_d.gif')}">
                     <span class="ms-1 link-ish prevNext tableHeaderPagingRow">Prev</span>

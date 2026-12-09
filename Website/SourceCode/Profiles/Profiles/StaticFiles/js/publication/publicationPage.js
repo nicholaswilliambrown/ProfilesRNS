@@ -19,10 +19,11 @@ function emitTopItems(data, mainDiv) {
 
     emitAndHistoricizeTitle(title, 'titleForHistory', mainDiv);
 
-    let citationDiv = $(`<div class="mt-3">${citation}<\div>`);
+    let citationDiv = $(`<div class="mt-3">${citation}</div>`);
     mainDiv.append(citationDiv);
 
-    let pubMedA = createAnchorElement('PubMed', url);
+    // follows "View in:", so underlined, not told apart by color alone (a11y, axe link-in-text-block)
+    let pubMedA = createAnchorElement('PubMed', url, 'inTextUnderline');
     let pubMedDiv = $(`<div class="mt-3">View in: </div>`);
     pubMedDiv.append(pubMedA);
     mainDiv.append(pubMedDiv);

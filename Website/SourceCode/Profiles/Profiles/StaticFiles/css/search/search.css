@@ -312,7 +312,7 @@ ul {
 }
 
 .greyFilter {
-    color: #767676;
+    color: #6f6f6f; /* #767676 was 4.24:1 on the #f7f7f7 panel; this is 4.69:1 (a11y, axe color-contrast) */
 }
 
 .recentUpdateDate {

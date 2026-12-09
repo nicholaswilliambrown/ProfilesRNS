@@ -23,7 +23,7 @@ const runPages = args.includes('-pages') || !runFlows || pageArgs.length > 0; //
 const unknown = pageArgs.filter(a => a.startsWith('-'));
 if (unknown.length) { console.log(`Unknown option ${unknown.join(' ')}: use -v, -s, -local, -all, -pages or -flows`); process.exit(1); }
 // server, default pages and flows: see testTargets.js (shared with lighthouse.js)
-const { testTargets, findBrowser } = require('./testTargets');
+const { testTargets, findBrowser, rowName } = require('./testTargets');
 const { fullUrl, pages: defaultPages, flows } = testTargets(local);
 
 // the 2.1 AA set is the audit's target; -all adds 2.2 and best practices, labelled by ruleKind
@@ -95,7 +95,7 @@ async function runFlow(browser, flow) {
     try {
         for (const step of flow.steps) {
             stepNo++;
-            const key = `${flow.name}: ${step.scan || 'step ' + stepNo}`;
+            let key = `${flow.name}: ${step.scan || 'step ' + stepNo}`;
             let resp = null;
             if (step.goto) {
                 // 'load', not 'networkidle2': the steps after wait for the elements they need
@@ -103,6 +103,10 @@ async function runFlow(browser, flow) {
             } else {
                 const sel = step.type || step.click;
                 await page.waitForSelector(sel, { visible: true, timeout: 30000 });
+            if (step.rowName) {
+                const name = await rowName(page, sel);
+                if (name) key += ` - ${name}`;
+            }
                 if (step.type) {
                     await page.type(sel, step.text);
                 } else if (step.nav) {

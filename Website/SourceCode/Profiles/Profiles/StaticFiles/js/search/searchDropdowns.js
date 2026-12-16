@@ -104,7 +104,7 @@ function setupDropdowns() {
         }
 
         // no dropdown if no items to list!
-        if ( ! items.length) {
+        if (!items || !items.length) {
             continue;
         }
 

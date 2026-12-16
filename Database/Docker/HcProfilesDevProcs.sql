@@ -559,3 +559,346 @@ ORDER BY SortOrder
 
 END
 GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE OR ALTER PROCEDURE [Display.Module].[Map]
+	@Subject bigint,
+	@Predicate bigint,
+	@tagName varchar(max),
+	@object bigint,
+	@oValue nvarchar(max),
+	@SessionID  UNIQUEIDENTIFIER = NULL,
+	@json nvarchar(max) output
+AS
+BEGIN
+
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET nocount  ON;
+
+	declare @maxLocations int = 50
+	declare @maxPeoplePerLocations int = 10
+
+CREATE TABLE #ListIDs(
+                         grp int,
+                         ListID int primary key,
+    [Name] [varchar](max),
+    rollDept int,
+    rollInst int,
+    includeInternal int,
+    includeExternal int,
+    fill varchar(7),
+    border varchar(7)
+    )
+
+create table #p2 (
+                     PersonID int Primary Key not null,
+                     locationID int,
+                     address varchar(500),
+                     latitude DECIMAL(18,5),
+                     longitude DECIMAL(18,5),
+                     institutionName varchar(1000),
+                     uri varchar(max),
+		displayname nvarchar(max),
+		grp0 int not null default 0,
+		grp1 int not null default 0,
+		grp2 int not null default 0,
+		grp3 int not null default 0,
+		grp4 int not null default 0,
+		grp5 int not null default 0,
+		grp6 int not null default 0,
+		grp7 int not null default 0,
+		sort float,
+		NumPublications int,
+		grpIDs varchar(max),
+		listNames varchar(max)
+		)
+
+create table #locations(
+                           locationID int identity,
+                           Latitude DECIMAL(18,5),
+                           Longitude DECIMAL(18,5),
+                           Address varchar(500),
+                           LocationCount int,
+                           grp0 int,
+                           grp1 int,
+                           grp2 int,
+                           grp3 int,
+                           grp4 int,
+                           grp5 int,
+                           grp6 int,
+                           grp7 int
+)
+
+
+    IF @Predicate = 0
+BEGIN
+		declare @userID int
+select @userID = UserID from [User.Session].Session where LogoutDate is null and sessionID=@sessionID and CreateDate > dateAdd(day, -1, getdate())
+    if @userID is null
+begin
+select @json = '{}';
+--set @userID = 125325
+return
+end
+
+
+
+		;with lid1 as (
+    SELECT Split.a.value('.', 'VARCHAR(100)') ListID
+    FROM ( select CAST('<c>' + REPLACE(@oValue, ',', '</c><c>') + '</c>' as XML) as A) AS A CROSS APPLY A.nodes ('/c') AS Split(a)
+             ), lid2 as (
+         select try_convert(int, substring(ListID, 0, len(listID) - 1)) as ListID,
+             case when ListID like '%d%' then 1 else 0 end as rollDept,
+             case when ListID like '%i%' then 1 else 0 end as rollInst,
+             case when ListID like '%1' or ListID like '%3' then 1 else 0 end as externalConnection,
+             case when ListID like '%2' or ListID like '%3' then 1 else 0 end as internalConnection
+         from lid1 where listID like '%[pid][0123]'
+         union
+         select try_convert(int, ListID),
+             0 as rollDept,
+             0 as rollInst,
+             1 as externalConnection,
+             1 as internalConnection
+         from lid1 where listID not like '%[pid][0123]'
+             )
+         insert into #ListIDs(ListID, Name, rollDept, rollInst, includeInternal, includeExternal)
+select b.ListID, b.Name, l.rollDept, l.rollInst, internalConnection, externalConnection from lid2 l
+                                                                                                 join [Profile.Data].[List.SavedLists.General] b
+on l.ListID = b.ListID and isnull(b.UserID, @userID) = @userID
+
+
+;with a as (
+    select *, ROW_NUMBER() OVER (ORDER BY rollInst, rollDept, grp) AS RN from #ListIDs
+)
+update a set a.grp = rn - 1
+
+/*
+
+
+UPDATE #ListIDs set fill = '#4E79A7', border = '#000000' where grp = 0
+UPDATE #ListIDs set fill = '#F28E2B', border = '#000000' where grp = 1
+UPDATE #ListIDs set fill = '#E15759', border = '#000000' where grp = 2
+UPDATE #ListIDs set fill = '#76B7B2', border = '#000000' where grp = 3
+UPDATE #ListIDs set fill = '#59A14F', border = '#000000' where grp = 4
+UPDATE #ListIDs set fill = '#EDC948', border = '#000000' where grp = 5
+UPDATE #ListIDs set fill = '#B07AA1', border = '#000000' where grp = 6
+UPDATE #ListIDs set fill = '#FF9DA7', border = '#000000' where grp = 7
+UPDATE #ListIDs set fill = '#9C755F', border = '#000000' where grp = 8
+UPDATE #ListIDs set fill = '#BAB0AC', border = '#000000' where grp = 9
+
+-- Limit this to 10 groups, we may want to revisit this in the future.
+DELETE FROM #ListIDs WHERE grp > 9
+*/
+
+DELETE FROM #ListIDs WHERE grp > 7
+
+create table #p1(
+                    PersonID int not null,
+                    grpID int not null,
+                    ListID int,
+                    Name varchar(max)
+    )
+
+    insert into #p1 (PersonID, grpID, ListID)
+select PersonID, grp, a.ListID from [Profile.Data].[List.SavedLists.Member] a join #ListIDs b on a.listID = b.ListID
+
+union
+select PersonID, grp, 0 from [Profile.Data].[List.Member] a join #ListIDs b on b.ListID = 0 and UserID = @userID
+
+update a set a.Name = b.Name from #p1 a join [Profile.Data].[List.SavedLists.General] b on a.ListID = b.ListID
+
+insert into #p2 (PersonID)
+select distinct PersonID from #p1
+
+update p2 set p2.grp0 = 1 from #p2 p2 join #p1 p1 on p2.PersonID = p1.personID and p1.grpID = 0
+update p2 set p2.grp1 = 1 from #p2 p2 join #p1 p1 on p2.PersonID = p1.personID and p1.grpID = 1
+update p2 set p2.grp2 = 1 from #p2 p2 join #p1 p1 on p2.PersonID = p1.personID and p1.grpID = 2
+update p2 set p2.grp3 = 1 from #p2 p2 join #p1 p1 on p2.PersonID = p1.personID and p1.grpID = 3
+update p2 set p2.grp4 = 1 from #p2 p2 join #p1 p1 on p2.PersonID = p1.personID and p1.grpID = 4
+update p2 set p2.grp5 = 1 from #p2 p2 join #p1 p1 on p2.PersonID = p1.personID and p1.grpID = 5
+update p2 set p2.grp6 = 1 from #p2 p2 join #p1 p1 on p2.PersonID = p1.personID and p1.grpID = 6
+update p2 set p2.grp7 = 1 from #p2 p2 join #p1 p1 on p2.PersonID = p1.personID and p1.grpID = 7
+
+
+;with g as
+          (
+              select PersonID, STUFF((
+                                         SELECT ', ' + cast(#p1.grpID as varchar(5))
+                                         FROM #p1
+                                         WHERE (PersonID = ungrouped.PersonID)
+                                         FOR XML PATH(''),TYPE).value('(./text())[1]','VARCHAR(MAX)')
+						 ,1,2,'') AS grp,
+                     STUFF((
+                               SELECT ', ' + cast(#p1.Name as varchar(max))
+                               FROM #p1
+                               WHERE (PersonID = ungrouped.PersonID)
+                               FOR XML PATH(''),TYPE).value('(./text())[1]','VARCHAR(MAX)')
+						 ,1,2,'') AS listnames
+              from #p1 ungrouped group by personID
+          )
+update b set b.grpIDs = g.grp/*, b.tooltip = b.tooltip + '(' + listnames + ')' ,b.description = b.description + '(' + listnames + ')'*/, b.listNames = g.listnames From #p2 b join g g on b.personID = g.personID
+
+END
+ELSE IF @Predicate = [RDF.].fnURI2NodeID('http://profiles.catalyst.harvard.edu/ontology/prns#similarTo')
+BEGIN
+		declare @sPersonID int
+select @sPersonID = PersonID from [Profile.Cache].Person where NodeID = @Subject
+    if @sPersonID is null
+begin
+select @json = '{}'
+           return
+end
+insert into #p2 (PersonID, sort, grp0, grpIDs, listNames)
+select [SimilarPersonID], [Weight], 1, '0', 'Similar People' from [Profile.Cache].[Person.SimilarPerson] where PersonID = @sPersonID
+END
+ELSE IF @Predicate = [RDF.].fnURI2NodeID('http://profiles.catalyst.harvard.edu/ontology/prns#coAuthorOf')
+BEGIN
+		declare @cPersonID int
+select @cPersonID = PersonID from [Profile.Cache].Person where NodeID = @Subject
+    if @cPersonID is null
+begin
+select @json = '{}'
+           return
+end
+insert into #p2 (PersonID, sort, grp0, grpIDs, listNames)
+select PersonID2, w, 1, '0', 'Coauthors' from [Profile.Cache].[SNA.Coauthor]  where PersonID1 = @cPersonID
+END
+ELSE IF @Predicate = [RDF.].fnURI2NodeID('http://profiles.catalyst.harvard.edu/ontology/prns#hasConnection')
+BEGIN
+		declare @groupID int
+select @groupID = cast(internalID as int) from [RDF.Stage].InternalNodeMap where NodeID = @Subject and Class = 'http://xmlns.com/foaf/0.1/Group'
+insert into #p2 (PersonID, sort, grp0, grpIDs, listNames)
+select PersonID, 0.0, 1, '0', 'Group Members'  from [Profile.Data].[Group.Member] a join [Profile.Cache].[Person] b on a.userID = b.UserID where GroupID = @groupID
+END
+ELSE -- Return empty json for bad map type
+begin
+select @json = '{}'
+           return
+end
+
+
+update a set a.address = [Profile.Import].[fnFormatAddressForGeocoding](AddressLine1, AddressLine2, AddressLine3, AddressLine4),
+    a.latitude = b.latitude,
+    a.longitude = b.longitude,
+    a.institutionName = b.institutionName,
+    a.NumPublications = b.NumPublications
+from #p2 a join [Profile.Cache].Person b on a.PersonID = b.PersonID
+
+delete from #p2 where latitude is null
+
+
+
+
+    insert into #locations (Latitude, Longitude, Address, LocationCount, grp0, grp1, grp2, grp3, grp4, grp5, grp6, grp7)
+select top (@maxLocations) Latitude, Longitude, Address, count(*) as LocationCount, sum(grp0) grp0, sum(grp1) grp1, sum(grp2) grp2, sum(grp3) grp3, sum(grp4) grp4, sum(grp5) grp5, sum(grp6) grp6, sum(grp7) grp7
+from #p2 group by latitude, longitude, address
+order by count(*) desc
+
+update a set a.locationID = b.locationID from #p2 a join #locations b on a.latitude = b.latitude and a.longitude = b.longitude and a.address = b.address
+
+delete from #p2 where locationID is null
+
+select LocationID, institutionName, count(*) InstitutionCount into #Institutions from #p2 group by locationID, institutionName
+
+
+SELECT a.locationID LocationID1, d.locationID LocationID2, count(*) as CoAuthorshipCount into #connections
+FROM #p2 a,
+    [Profile.Data].[Publication.Person.Include] b,
+    [Profile.Data].[Publication.Person.Include] c,
+    #p2 d
+WHERE a.PersonID = b.PersonID
+  AND b.pmid = c.pmid
+  AND b.PersonID < c.PersonID
+  AND c.PersonID = d.PersonID
+group by a.locationID, d.locationID
+
+
+;WITH Ranked AS (
+    SELECT PersonID, locationID, ROW_NUMBER() OVER (
+				   PARTITION BY LocationID
+				   ORDER BY sort desc, NumPublications DESC
+			   ) AS rn
+    FROM #p2
+)
+DELETE FROM #p2 WHERE PersonID in (SELECT PersonID from Ranked where rn > @maxPeoplePerLocations);
+
+
+declare @relativeBasePath varchar(max)
+select @relativeBasePath = Value from [Framework.].Parameter where ParameterID = 'relativeBasePath'
+update a set a.displayname = b.displayname, a.uri =  @relativeBasePath + isnull(DefaultApplication, '') + PreferredPath from #p2 a join [Profile.Cache].Person b on a.PersonID = b.PersonID
+
+
+SELECT @json = (
+    SELECT
+        -- 1. Lists
+        Lists = JSON_QUERY(ISNULL((
+                                      SELECT ListID, grp, [Name]
+                                      FROM #ListIDs
+                                      ORDER BY grp
+                                      FOR JSON PATH, INCLUDE_NULL_VALUES
+            ), '[]')),
+
+        -- 2. Locations, each with its People and Institutions
+        Locations = JSON_QUERY(ISNULL((
+            SELECT
+                l.LocationID,
+                CONVERT(DECIMAL(18,5),l.Latitude) Latitude,
+                CONVERT(DECIMAL(18,5),l.Longitude) Longitude,
+                l.Address,
+                l.LocationCount,
+                l.grp0, l.grp1, l.grp2, l.grp3,
+                l.grp4, l.grp5, l.grp6, l.grp7,
+
+                People = JSON_QUERY(ISNULL((
+                    SELECT
+                        p.PersonID,
+                        p.institutionName  AS InstitutionName,
+                        p.uri              AS URI,
+                        p.displayname      AS DisplayName,
+                        groupIDs = JSON_QUERY(ISNULL('[' + grpIDs + ']', '[]')),
+                        ListNames		   AS ListNames
+                    FROM #p2 p
+                    WHERE p.locationID = l.locationID
+                    ORDER BY p.NumPublications DESC
+                    FOR JSON PATH
+                    ), '[]')),
+
+                Institutions = JSON_QUERY(ISNULL((
+                    SELECT i.institutionName AS InstitutionName,
+                           i.InstitutionCount
+                    FROM #Institutions i
+                    WHERE i.LocationID = l.locationID
+                    ORDER BY i.InstitutionCount DESC
+                    FOR JSON PATH
+                    ), '[]'))
+            FROM #locations l
+            ORDER BY l.locationID
+            FOR JSON PATH
+            ), '[]')),
+
+        -- 3. Connections
+        Connections = JSON_QUERY(ISNULL((
+            SELECT LocationID1, LocationID2, CoAuthorshipCount
+            FROM #connections
+            FOR JSON PATH
+            ), '[]'))
+        FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
+    ) --AS JSON;
+
+select @json = (select JSON_QUERY(@json, '$') as module_data for json path, WITHOUT_ARRAY_WRAPPER)
+
+/*
+	select * from [#ListIDs]
+	select * from #locations
+	select * from #Institutions order by locationID, InstitutionCount
+	select * from #connections order by CoAuthorshipCount
+	select * from #p2
+*/
+END
+GO
+
+update [Display.].ModuleMapping set DataStoredProc = '[Display.Module].[Map]' where [DisplayModule] like '%map%';

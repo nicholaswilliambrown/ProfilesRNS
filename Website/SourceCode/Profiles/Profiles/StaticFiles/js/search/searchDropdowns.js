@@ -95,12 +95,15 @@ function setupDropdowns() {
         let data = selectDataLists[j];
 
         let items = data.list;
+        let ulDiv = $(`#${data.prefix}UlDiv`);
+
         if (data.label == 'Department') {
             items = sortArrayViaSortLabel(items, "DepartmentName");
         }
 
         // no dropdown if no items to list!
         if (!items || !items.length) {
+            ulDiv.remove();
             continue;
         }
 
@@ -115,8 +118,6 @@ function setupDropdowns() {
         let currentCategory = "";
         let categoryProperty = data.categoryProperty;
         let useMultiCheckbox = data.useMultiCheckbox;
-
-        let ulDiv = $(`#${data.prefix}UlDiv`);
 
         let rowId = `dropbox${j}`;
         let row = makeRowWithColumns(dropdownsAndNames, rowId, gSearch.midSectionColspecs,  "pb-1 mt-0 mb-2");
